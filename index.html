@@ -273,6 +273,7 @@ small{font-size:.86em;}
 .toast.show{opacity:1;transform:translate(-50%,0);}
 .toast.err{background:#8f2d2d;}
 .footer-note{text-align:center;font-size:12px;color:#8b9aa7;margin-top:6px;}
+#scanInput,#scanAdjust,#scanResult,#panel-print,#panel-key{scroll-margin-top:68px;}
 
 /* ---------- Print ---------- */
 @media print{
@@ -945,6 +946,7 @@ small{font-size:.86em;}
     }
     /* 8-이웃 연결 요소 */
     var stack = new Int32Array(px);
+    var ptsBuf = new Int32Array(px);
     var cands = [];
     var total = px;
     for (var s0 = 0; s0 < px; s0++) {
@@ -953,6 +955,7 @@ small{font-size:.86em;}
       var area = 0, sumx = 0, sumy = 0, minx = w, maxx = 0, miny = h, maxy = 0;
       while (sp > 0) {
         var p = stack[--sp]; var px1 = p % w, py1 = (p / w) | 0;
+        ptsBuf[area] = p;
         area++; sumx += px1; sumy += py1;
         if (px1 < minx) minx = px1; if (px1 > maxx) maxx = px1;
         if (py1 < miny) miny = py1; if (py1 > maxy) maxy = py1;
@@ -974,7 +977,15 @@ small{font-size:.86em;}
       var fill = area / (bw * bh);
       var aspect = Math.max(bw, bh) / Math.min(bw, bh);
       if (fill < 0.66 || aspect > 1.6) continue;
-      cands.push({ area: area, cx: sumx / area, cy: sumy / area, bw: bw, bh: bh, fill: fill });
+      /* 원(칠한 버블)과 사각형(마커) 구분: 사각형은 area/(π·rmax²)≈0.64, 원은 ≈0.8~1 */
+      var ccx = sumx / area, ccy = sumy / area, maxR2 = 0;
+      for (var k2 = 0; k2 < area; k2++) {
+        var pp = ptsBuf[k2]; var ddx = (pp % w) - ccx, ddy = ((pp / w) | 0) - ccy;
+        var dd = ddx * ddx + ddy * ddy;
+        if (dd > maxR2) maxR2 = dd;
+      }
+      if (maxR2 <= 0 || area / (Math.PI * maxR2) > 0.78) continue;
+      cands.push({ area: area, cx: ccx, cy: ccy, bw: bw, bh: bh, fill: fill });
     }
     if (cands.length < 4) return { ok: false, points: null, cands: cands.length };
 
