@@ -1,0 +1,16 @@
+{
+  "name": "OMR 채점 · 4지선다 30문항",
+  "short_name": "OMR 채점",
+  "description": "A4 OMR 답안지 인쇄, 정답·배점 설정, 카메라/사진 자동 채점 및 성적 관리",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f1f5f7",
+  "theme_color": "#0e6b6e",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
