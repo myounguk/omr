@@ -138,7 +138,7 @@ small{font-size:.86em;}
 .sheet,.sheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
 .sheet .fid{position:absolute;width:10mm;height:10mm;background:#000;}
 .sheet-title{position:absolute;left:18mm;width:174mm;top:25.5mm;text-align:center;font-weight:800;font-size:7.2mm;line-height:1.1;letter-spacing:.005em;white-space:nowrap;overflow:hidden;}
-.sheet-sub{position:absolute;left:18mm;width:174mm;top:37.8mm;text-align:center;font-size:3.6mm;font-weight:600;color:#2b2b2b;letter-spacing:.08em;white-space:nowrap;overflow:hidden;}
+.sheet-sub{position:absolute;left:18mm;width:174mm;top:37.2mm;text-align:center;font-size:3.6mm;font-weight:600;color:#2b2b2b;letter-spacing:.08em;white-space:nowrap;overflow:hidden;}
 .sheet-date{position:absolute;left:18mm;width:174mm;top:43.6mm;text-align:center;font-size:3.2mm;color:#333;letter-spacing:.03em;white-space:nowrap;}
 .sheet-fields{position:absolute;left:22mm;top:50mm;width:166mm;height:13.5mm;border:.45mm solid #111;border-radius:1.8mm;display:flex;align-items:stretch;}
 .sheet-field{flex:1;display:flex;align-items:center;padding:0 3mm;min-width:0;}
@@ -546,7 +546,7 @@ small{font-size:.86em;}
     BUBBLE_START: 22,
     BUBBLE_PITCH: 17,
     BUBBLE_R: 4.2,
-    ROW_START: 81,
+    ROW_START: 82,
     ROW_PITCH: 13.3,
     ROWS: 15,
     Q_COUNT: 30,
@@ -730,7 +730,7 @@ small{font-size:.86em;}
       for (var o = 0; o < SHEET.OPTS; o++) {
         var cx = bubbleCenterMM(col * SHEET.ROWS, o)[0];
         var h = document.createElement('div'); h.className = 'colhead'; h.textContent = SHEET.LABELS[o];
-        h.style.left = (cx - 4) + 'mm'; h.style.top = '72.7mm'; h.style.width = '8mm';
+        h.style.left = (cx - 4) + 'mm'; h.style.top = '73.4mm'; h.style.width = '8mm';
         h.style.height = '3.4mm';
         sheet.appendChild(h);
       }
@@ -993,13 +993,13 @@ small{font-size:.86em;}
             var info = quadAreaInfo(pts);
             if (!info.convexClockwise) continue;
             if (info.area < total * 0.04 || info.area > total * 0.97) continue;
-            var ok = true, minSide = Infinity, maxSide = 0, hug = 0;
+            var ok = true, minSide = Infinity, maxSide = 0, distSum = 0;
             for (var k = 0; k < 4; k++) {
               var p0 = pts[k], p1 = pts[(k + 1) % 4];
               var side = Math.hypot(p1.x - p0.x, p1.y - p0.y);
               if (side < diag * 0.12 || side > diag * 0.95) { ok = false; break; }
               if (side < minSide) minSide = side; if (side > maxSide) maxSide = side;
-              hug += Math.hypot(p0.x - corners[k].x, p0.y - corners[k].y) / diag;
+              distSum += Math.hypot(p0.x - corners[k].x, p0.y - corners[k].y) / diag;
             }
             if (!ok) continue;
             if (minSide < maxSide * 0.4) continue;
@@ -1009,7 +1009,8 @@ small{font-size:.86em;}
             var balance = mn / mx;
             var fillAvg = (sel[0].fill + sel[1].fill + sel[2].fill + sel[3].fill) / 4;
             var sizeNorm = Math.sqrt(mx / maxArea);
-            var score = 0.9 * hug + 0.9 * balance + 0.5 * fillAvg + 0.25 * sizeNorm;
+            var hug = 1 - distSum / 4;   /* 1에 가까울수록 네 모서리에 바짝 붙은 사각형 */
+            var score = 1.2 * hug + 0.8 * balance + 0.5 * fillAvg + 0.5 * sizeNorm;
             if (score > bestScore) { bestScore = score; best = pts; }
           }
         }
@@ -1831,6 +1832,7 @@ small{font-size:.86em;}
       layout: SHEET,
       geometry: { bubbleCenterMM: bubbleCenterMM, fidUnderPx: fidUnderPx },
       getState: function () { return clone(state); },
+      getScanInfo: function () { return { points: scan.points ? scan.points.map(function (p) { return { x: p.x, y: p.y }; }) : null, auto: scan.auto, srcW: scan.srcW, srcH: scan.srcH }; },
       getCurrentResult: function () {
         if (!currentResult) return null;
         return { setId: currentResult.setId, answers: currentResult.answers.slice(), detected: clone(currentResult.detected), corrected: currentResult.corrected.slice(), savedId: currentResult.savedId || null, name: currentResult.name, studentNo: currentResult.studentNo };
