@@ -499,7 +499,7 @@ small{font-size:.86em;}
             <div class="result-exam"><span id="resExamName">시험명</span><span class="soft-badge">채점 결과</span><span class="soft-badge" id="resBadge">30문항 · 4지선다</span></div>
             <div class="result-fields">
               <label class="field inline"><span>이름</span><input id="resName" type="text" autocomplete="name" placeholder="예: 홍길동"></label>
-              <label class="field inline"><span>수험번호</span><input id="resNo" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 2026-001"></label>
+              <label class="field inline"><span>학년 · 반</span><input id="resNo" type="text" autocomplete="off" placeholder="예: 3학년 2반"></label>
             </div>
             <div class="result-stats">
               <span class="big-correct" id="resCorrect">0 / 30</span>
@@ -840,7 +840,7 @@ small{font-size:.86em;}
     var date = document.createElement('div'); date.className = 'sheet-date'; date.id = 'sheetDate'; sheet.appendChild(date);
 
     var fields = document.createElement('div'); fields.className = 'sheet-fields';
-    fields.innerHTML = '<div class="sheet-field"><span class="flabel">수험번호</span><span class="fline"></span></div>' +
+    fields.innerHTML = '<div class="sheet-field"><span class="flabel">학년 · 반</span><span class="fline"></span></div>' +
                        '<div class="sheet-field"><span class="flabel">이름</span><span class="fline"></span></div>';
     sheet.appendChild(fields);
 
@@ -2057,7 +2057,7 @@ small{font-size:.86em;}
     if (!rows.length) { toast('내보낼 성적이 없습니다. 먼저 [결과 저장]을 눌러 주세요.', 'err'); return; }
     var qCols = set.qCount;
     rows.forEach(function (r) { var rn = r.qCount || r.total || 0; if (rn > qCols) qCols = rn; });
-    var header = ['번호', '이름', '수험번호', '점수', '만점', '맞은수', '총문항', '응시시각'];
+    var header = ['번호', '이름', '학년·반', '점수', '만점', '맞은수', '총문항', '응시시각'];
     for (var q = 1; q <= qCols; q++) header.push(q + '번');
     for (var q2 = 1; q2 <= qCols; q2++) header.push(q2 + '번 정오');
     var lines = [header.map(csvCell).join(',')];
