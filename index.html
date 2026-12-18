@@ -187,6 +187,11 @@ small{font-size:.86em;}
 .cam-guide span{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:3px 10px;border-radius:99px;white-space:nowrap;}
 .cam-controls{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:10px;}
 .cam-controls .btn.ghost{background:rgba(255,255,255,.92);color:#333;border-color:transparent;}
+.cam-auto{position:absolute;left:8px;right:8px;bottom:64px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;pointer-events:none;}
+.cam-auto-toggle{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.62);color:#fff;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:99px;white-space:nowrap;}
+.cam-auto-toggle input{width:16px;height:16px;margin:0;accent-color:#1bc4bc;}
+.cam-auto-status{background:rgba(0,0,0,.62);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;white-space:nowrap;max-width:86vw;overflow:hidden;text-overflow:ellipsis;}
+.cam-auto-status.ok{background:rgba(24,168,162,.92);}
 .howto{margin-top:12px;font-size:13px;color:#42566a;background:#f6f9fb;border:1px solid var(--line);border-radius:12px;padding:10px 14px;}
 .howto summary{font-weight:700;cursor:pointer;}
 .howto ul{margin:8px 0 0;padding-left:18px;line-height:1.6;}
@@ -282,7 +287,9 @@ small{font-size:.86em;}
 /* ---------- Print ---------- */
 @media print{
   @page{size:A4 portrait;margin:0;}
-  html,body{width:210mm!important;height:297mm!important;margin:0!important;padding:0!important;background:#fff!important;overflow:hidden!important;}
+  /* A4=297mm지만 브라우저가 머리글/바닥글 여백을 잡아도 2페이지로 넘치지 않도록
+     인쇄 영역 높이를 290mm로 살짝 줄인다(가장 아래 요소는 287mm에서 끝남). */
+  html,body{width:210mm!important;height:290mm!important;margin:0!important;padding:0!important;background:#fff!important;overflow:hidden!important;}
   body{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
   .no-print,.topbar,.tabs-wrap,.toast,.veil,.footer-note{display:none!important;}
   .wrap{display:block!important;max-width:none!important;width:auto!important;padding:0!important;margin:0!important;}
@@ -292,9 +299,9 @@ small{font-size:.86em;}
   #panel-print .print-side{display:none!important;}
   #panel-print .print-preview-card{display:block!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;border-radius:0!important;background:#fff!important;gap:0!important;}
   #panel-print .preview-toolbar{display:none!important;}
-  #sheetHolder{display:block!important;width:210mm!important;height:297mm!important;}
-  #sheetStage{width:210mm!important;height:297mm!important;margin:0!important;}
-  #sheet{position:absolute!important;left:0!important;top:0!important;transform:none!important;box-shadow:none!important;margin:0!important;width:210mm!important;height:297mm!important;}
+  #sheetHolder{display:block!important;width:210mm!important;height:290mm!important;overflow:hidden!important;}
+  #sheetStage{width:210mm!important;height:290mm!important;margin:0!important;overflow:hidden!important;}
+  #sheet{position:absolute!important;left:0!important;top:0!important;transform:none!important;box-shadow:none!important;margin:0!important;width:210mm!important;height:290mm!important;overflow:hidden!important;}
 }
 </style>
 </head>
@@ -363,6 +370,7 @@ small{font-size:.86em;}
             <b>인쇄 팁</b>
             <ul>
               <li>A4 세로 <b>1장</b> · <b>여백 없음</b> · 배율 <b>100%</b>로 출력하세요.</li>
+              <li>인쇄 대화상자의 <b>머리글과 바닥글</b>은 꺼 주세요. 켜져 있으면 페이지 번호·URL이 찍히고 2장으로 넘칠 수 있습니다.</li>
               <li>네 모서리 <b>검은 사각형(10mm)</b>이 카메라 인식 기준점입니다. 잘리지 않게 인쇄하세요.</li>
               <li>PDF 저장: 인쇄 대화상자의 대상(프린터)에서 <b>‘PDF로 저장’</b>을 고르세요.</li>
             </ul>
@@ -427,7 +435,7 @@ small{font-size:.86em;}
         <h2><span class="step-badge">1</span>답안지 사진 준비</h2>
         <span class="layout-badge" id="scanBadge">30문항 · 4지선다</span>
       </div>
-      <p class="muted" style="margin:8px 0 0;font-size:13.5px">답안지를 밝은 곳에서 위에서 찍어 주세요. <b>네 모서리 검은 사각형</b>이 모두 보이면 자동으로 반듯하게 펴서 채점합니다. 찍힌 답안지의 문항 수·보기 수도 자동으로 확인합니다.</p>
+      <p class="muted" style="margin:8px 0 0;font-size:13.5px">답안지를 밝은 곳에서 위에서 찍어 주세요. <b>네 모서리 검은 사각형</b>이 모두 보이면 사진을 고르자마자 <b>모서리 확인 없이 바로 채점</b>합니다. 찍힌 답안지의 문항 수·보기 수도 자동으로 확인합니다.</p>
       <div class="source-btns">
         <button id="btnCameraLive" type="button" class="btn primary big">🎥 실시간 카메라로 촬영</button>
         <label class="btn big file-btn">📷 사진 찍기
@@ -439,7 +447,11 @@ small{font-size:.86em;}
       </div>
       <div id="liveCamBox" class="camera-box" hidden>
         <video id="camVideo" playsinline autoplay muted></video>
-        <div class="cam-guide"><span>답안지 네 모서리를 프레임 안에 맞추세요</span></div>
+        <div class="cam-guide"><span id="camGuideText">답안지 네 모서리를 프레임 안에 맞추세요</span></div>
+        <div class="cam-auto">
+          <label class="cam-auto-toggle"><input type="checkbox" id="chkAutoScan" checked> 자동 촬영</label>
+          <span id="camAutoStatus" class="cam-auto-status">답안지를 비추면 자동으로 인식·촬영합니다</span>
+        </div>
         <div class="cam-controls">
           <button id="btnCamShot" type="button" class="btn primary big">● 촬영</button>
           <button id="btnCamClose" type="button" class="btn ghost">닫기</button>
@@ -451,7 +463,8 @@ small{font-size:.86em;}
         <ul>
           <li>답안지가 화면의 <b>70% 이상</b> 차지하게, 네 모서리 마커가 모두 들어오게 찍으세요.</li>
           <li>그림자·반사광을 피하고, 답안지가 살짝 기울어도 괜찮습니다.</li>
-          <li>자동으로 마커를 못 찾으면 <b>모서리 점 4개를 손가락으로 끌어</b> 직접 맞출 수 있습니다. (확대경 표시)</li>
+          <li>실시간 카메라에서는 <b>자동 촬영</b>을 켜 두면 마커가 안정적으로 잡힐 때 자동으로 찰칵 찍어 바로 채점합니다.</li>
+          <li>결과 화면의 <b>[모서리 다시 맞추기]</b> 또는 자동 인식이 안 될 때 <b>모서리 점 4개를 손가락으로 끌어</b> 직접 맞출 수 있습니다. (확대경 표시)</li>
           <li>아이폰 Safari: <b>[사진 찍기]</b>는 카메라가 바로 열리고, <b>[앨범/파일에서 선택]</b>은 사진 앱에서 고릅니다.</li>
         </ul>
       </details>
@@ -513,6 +526,7 @@ small{font-size:.86em;}
           <button id="btnSaveResult" type="button" class="btn primary big">💾 결과 저장</button>
           <button id="btnNewScan" type="button" class="btn big">📷 새 답안 채점</button>
           <button id="btnRestoreRead" type="button" class="btn ghost">판독값으로 되돌리기</button>
+          <button id="btnAdjustAgain" type="button" class="btn ghost">🧭 모서리 다시 맞추기</button>
         </div>
         <p class="hint" id="saveHint"></p>
       </div>
@@ -541,7 +555,7 @@ small{font-size:.86em;}
     </div>
   </section>
 
-  <p class="footer-note">OMR 채점 v1.1 · 4·5지선다 10~50문항 · 모든 데이터(시험 세트·정답·성적)는 이 기기의 브라우저 저장소에만 저장됩니다.</p>
+  <p class="footer-note">OMR 채점 v1.2 · 4·5지선다 10~50문항 · 모든 데이터(시험 세트·정답·성적)는 이 기기의 브라우저 저장소에만 저장됩니다.</p>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -624,8 +638,8 @@ small{font-size:.86em;}
   var CW = PAGE.W * PPM;       /* 840 */
   var CH = PAGE.H * PPM;       /* 1188 */
   var STORAGE_KEY = 'omr30.v1';
-  var APP_VERSION = '1.1.0';
-  var MARK_THRESHOLD = 0.30;   /* 이 비율 이상 칠해지면 마킹으로 판정 */
+  var APP_VERSION = '1.2.0';
+  var MARK_THRESHOLD = 0.30;   /* 이 비율 이상 칠해지면 마킹으로 판정 (실사진 실측: 빈 버블 0~5% vs 칠한 버블 57~99%) */
 
   /* ============================================================
      2. 공용 도우미
@@ -1137,9 +1151,12 @@ small{font-size:.86em;}
     }
     if (cands.length < 4) return { ok: false, points: null, cands: cands.length };
 
-    /* 상위 10개 후보 중 가장 그럴듯한 4개 조합 선택 */
-    cands.sort(function (a, b) { return b.area - a.area; });
-    var top = cands.slice(0, Math.min(10, cands.length));
+    /* 사각형 마커(채움률 0.90~0.99)와 둥근 마킹 버블(0.66~0.75)을 채움률로도 분리.
+       1차로 꽉 찬 정사각형 후보만 쓰고, 4개가 안 되면 전체 후보로 되돌린다. */
+    var strong = cands.filter(function (c) { return c.fill >= 0.78; });
+    var pool = strong.length >= 4 ? strong : cands;
+    pool.sort(function (a, b) { return b.area - a.area; });
+    var top = pool.slice(0, Math.min(12, pool.length));
     var maxArea = top[0].area;
     var diag = Math.hypot(w, h);
     var best = null, bestScore = -Infinity;
@@ -1256,37 +1273,38 @@ small{font-size:.86em;}
     var paper = samples[Math.floor(samples.length * 0.8)] || 240;
     return Math.max(40, Math.min(paper * 0.74, paper - 45));
   }
-  /* 기대한 버블 자리의 인쇄된 테두리(원)가 실제로 있는지 링 위 어두운 비율로 점검 */
-  function ringDarkRatio(gray, cxMm, cyMm, Rmm, borderMm, thr) {
+  /* 기대한 버블 자리의 인쇄된 테두리(원)가 실제로 있는지 링 위 어두운 비율로 점검.
+     실제 휴대폰 사진은 테두리 선이 1~2px로 얇고 인쇄가 1mm 정도 밀려 있어서
+     한 점만 찍으면 링을 놓친다(실측 최소 0.33). 각도 20개 × 반지름 방향 밴드 탐색으로
+     ‘이 각도 근처에 링 픽셀이 하나라도 있는지’를 센다. */
+  function ringDarkRatio(gray, cxMm, cyMm, Rmm, borderMm, thr, angles) {
     var cx = cxMm * PPM, cy = cyMm * PPM;
-    var rr = Math.max(3.5, Rmm * PPM - borderMm * PPM * 0.55);
-    var total = 12, dark = 0;
+    var r0 = Math.max(4, Rmm * PPM - borderMm * PPM * 0.5);
+    var band = Math.max(2, Math.round(Rmm * PPM * 0.16));
+    var total = angles || 20, hit = 0;
     for (var k = 0; k < total; k++) {
       var a = k * (Math.PI * 2 / total);
-      var x = Math.round(cx + Math.cos(a) * rr), y = Math.round(cy + Math.sin(a) * rr);
-      var best = 255;
-      for (var dy = -1; dy <= 1; dy++) {
-        var yy = y + dy; if (yy < 0 || yy >= CH) continue;
-        for (var dx = -1; dx <= 1; dx++) {
-          var xx = x + dx; if (xx < 0 || xx >= CW) continue;
-          var g = gray[yy * CW + xx]; if (g < best) best = g;
-        }
+      var ca = Math.cos(a), sa = Math.sin(a);
+      for (var dr = -band; dr <= band; dr++) {
+        var x = Math.round(cx + ca * (r0 + dr)), y = Math.round(cy + sa * (r0 + dr));
+        if (x < 0 || y < 0 || x >= CW || y >= CH) continue;
+        if (gray[y * CW + x] < thr) { hit++; break; }
       }
-      if (best < thr) dark++;
     }
-    return dark / total;
+    return hit / total;
   }
   function layoutRingStats(gray, L, thr) {
-    var min = 1, sum = 0, count = 0;
+    var min = 1, sum = 0, count = 0, good = 0;
     for (var q = 0; q < L.qCount; q++) {
       for (var o = 0; o < L.optCount; o++) {
         var mm = bubbleCenterMM(L, q, o);
         var s = ringDarkRatio(gray, mm[0], mm[1], L.bubbleR, L.bubbleBorder, thr);
         if (s < min) min = s;
+        if (s >= 0.6) good++;
         sum += s; count++;
       }
     }
-    return { avg: count ? sum / count : 0, min: min, count: count };
+    return { avg: count ? sum / count : 0, min: min, good: count ? good / count : 0, count: count };
   }
   /* 반듯하게 편 답안지 이미지에서 실제로 인쇄된 답안지 레이아웃(문항수·보기수)을 찾아냄.
      모든 버블 자리에 테두리 원이 있는 레이아웃들 중 문항 수가 가장 많은 것을 고른다
@@ -1297,7 +1315,7 @@ small{font-size:.86em;}
       for (var o = 4; o <= 5; o++) {
         var L = layoutFor(q, o);
         var st = layoutRingStats(gray, L, thr);
-        if (st.min >= 0.42 && st.avg >= 0.5) valid.push({ q: q, o: o, avg: st.avg });
+        if (st.min >= 0.5 && st.avg >= 0.65) valid.push({ q: q, o: o, avg: st.avg });
         if (!best || st.avg > best.avg) best = { q: q, o: o, avg: st.avg, min: st.min };
       }
     }
@@ -1307,7 +1325,126 @@ small{font-size:.86em;}
     }
     return { layout: null, avg: best ? best.avg : 0, matchCount: 0 };
   }
-  function measureCanonical(gray, L) {
+  /* --- 실제 인쇄물 미세 정렬: 마커 호모그래피만으로 남는 0.5~2.5mm 오차 보정 ---
+     인쇄된 빈 버블들의 테두리 원을 찾아 기대 위치와의 차이(offset)를 좌표별 1차식으로
+     최소제곱 피팅하고, 모든 버블의 샘플링 중심을 그만큼 옮긴다. */
+  function ringScoreAt(gray, cx, cy, r0, thr, angles, band) {
+    var hit = 0;
+    for (var k = 0; k < angles; k++) {
+      var a = k * (Math.PI * 2 / angles);
+      var ca = Math.cos(a), sa = Math.sin(a);
+      for (var dr = -band; dr <= band; dr++) {
+        var x = Math.round(cx + ca * (r0 + dr)), y = Math.round(cy + sa * (r0 + dr));
+        if (x < 0 || y < 0 || x >= CW || y >= CH) continue;
+        if (gray[y * CW + x] < thr) { hit++; break; }
+      }
+    }
+    return hit / angles;
+  }
+  function centerDarkFrac(gray, cx, cy, rr, thr) {
+    var r = Math.round(rr), cnt = 0, dark = 0, rr2 = rr * rr;
+    for (var dy = -r; dy <= r; dy++) {
+      var y = Math.round(cy) + dy; if (y < 0 || y >= CH) continue;
+      for (var dx = -r; dx <= r; dx++) {
+        if (dx * dx + dy * dy > rr2) continue;
+        var x = Math.round(cx) + dx; if (x < 0 || x >= CW) continue;
+        cnt++;
+        if (gray[y * CW + x] < thr) dark++;
+      }
+    }
+    return cnt ? dark / cnt : 0;
+  }
+  function solve3(M, v) {
+    var A = [[M[0], M[1], M[2], v[0]], [M[3], M[4], M[5], v[1]], [M[6], M[7], M[8], v[2]]];
+    for (var col = 0; col < 3; col++) {
+      var piv = col;
+      for (var r = col + 1; r < 3; r++) if (Math.abs(A[r][col]) > Math.abs(A[piv][col])) piv = r;
+      if (Math.abs(A[piv][col]) < 1e-9) return null;
+      if (piv !== col) { var t = A[piv]; A[piv] = A[col]; A[col] = t; }
+      var d = A[col][col];
+      for (var c = col; c < 4; c++) A[col][c] /= d;
+      for (var r2 = 0; r2 < 3; r2++) {
+        if (r2 === col) continue;
+        var f = A[r2][col];
+        for (var c2 = col; c2 < 4; c2++) A[r2][c2] -= f * A[col][c2];
+      }
+    }
+    return [A[0][3], A[1][3], A[2][3]];
+  }
+  function fitAxis(pts, isY) {
+    var m = [0, 0, 0, 0, 0, 0, 0, 0, 0], b = [0, 0, 0];
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i], f = [1, p.nx, p.ny], dv = isY ? p.dy : p.dx;
+      for (var r = 0; r < 3; r++) {
+        b[r] += f[r] * dv;
+        for (var c = 0; c < 3; c++) m[r * 3 + c] += f[r] * f[c];
+      }
+    }
+    return solve3(m, b);
+  }
+  function refineBubbleGrid(gray, L, thr) {
+    var maxOff = 10;                       /* 정규화 좌표 기준 ±10px = ±2.5mm (가장 좁은 버블 간격의 절반 미만) */
+    var Rpx = L.bubbleR * PPM;
+    var r0 = Math.max(4, Rpx - L.bubbleBorder * PPM * 0.5);
+    var total = L.qCount * L.optCount;
+    var stride = Math.max(1, Math.floor(total / 80));
+    var pts = [], idx = 0;
+    for (var q = 0; q < L.qCount; q++) {
+      for (var o = 0; o < L.optCount; o++) {
+        var use = (idx % stride === 0); idx++;
+        if (!use) continue;
+        var mm = bubbleCenterMM(L, q, o);
+        var cx0 = mm[0] * PPM, cy0 = mm[1] * PPM;
+        if (cx0 - maxOff - Rpx < 0 || cx0 + maxOff + Rpx >= CW || cy0 - maxOff - Rpx < 0 || cy0 + maxOff + Rpx >= CH) continue;
+        if (centerDarkFrac(gray, cx0, cy0, Rpx * 0.45, thr) > 0.35) continue; /* 이미 칠한 버블은 링이 안 보이므로 제외 */
+        var bestS = -1, bestX = 0, bestY = 0;
+        for (var dy = -maxOff; dy <= maxOff; dy += 2) {
+          for (var dx = -maxOff; dx <= maxOff; dx += 2) {
+            var s = ringScoreAt(gray, cx0 + dx, cy0 + dy, r0, thr, 16, 1);
+            if (s > bestS) { bestS = s; bestX = dx; bestY = dy; }
+          }
+        }
+        if (bestS < 0.6) continue;
+        for (var dy2 = Math.max(-maxOff, bestY - 1); dy2 <= Math.min(maxOff, bestY + 1); dy2++) {
+          for (var dx2 = Math.max(-maxOff, bestX - 1); dx2 <= Math.min(maxOff, bestX + 1); dx2++) {
+            var s2 = ringScoreAt(gray, cx0 + dx2, cy0 + dy2, r0, thr, 16, 1);
+            if (s2 > bestS) { bestS = s2; bestX = dx2; bestY = dy2; }
+          }
+        }
+        pts.push({ nx: cx0 / CW - 0.5, ny: cy0 / CH - 0.5, dx: bestX, dy: bestY });
+      }
+    }
+    if (pts.length < 6) return null;
+    var ax = null, ay = null;
+    for (var iter = 0; iter < 3; iter++) {
+      ax = fitAxis(pts, false); ay = fitAxis(pts, true);
+      if (!ax || !ay) return null;
+      var errs = [];
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        var rx = p.dx - (ax[0] + ax[1] * p.nx + ax[2] * p.ny);
+        var ry = p.dy - (ay[0] + ay[1] * p.nx + ay[2] * p.ny);
+        p.err = Math.hypot(rx, ry);
+        errs.push(p.err);
+      }
+      errs.sort(function (a, b) { return a - b; });
+      var med = errs[Math.floor(errs.length / 2)] || 0;
+      var lim = Math.max(2.5, med * 2.5);
+      var next = pts.filter(function (p2) { return p2.err <= lim; });
+      if (next.length === pts.length || next.length < 6) break;
+      pts = next;
+    }
+    var corners = [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]];
+    for (var k = 0; k < 4; k++) {
+      var nx = corners[k][0], ny = corners[k][1];
+      var ddx = ax[0] + ax[1] * nx + ax[2] * ny;
+      var ddy = ay[0] + ay[1] * nx + ay[2] * ny;
+      if (Math.abs(ddx) > maxOff * 1.5 || Math.abs(ddy) > maxOff * 1.5) return null;
+    }
+    return [ax[0], ax[1], ax[2], ay[0], ay[1], ay[2]];
+  }
+
+  function measureCanonical(gray, L, align) {
     var R = L.bubbleR * PPM;
     var innerR = R * 0.66;                 /* 테두리 링을 피해 안쪽 디스크만 측정 */
     var half = Math.ceil(R * 1.45);
@@ -1318,7 +1455,13 @@ small{font-size:.86em;}
       var fills = [];
       for (var o = 0; o < L.optCount; o++) {
         var mm = bubbleCenterMM(L, q, o);
-        var cx = Math.round(mm[0] * PPM), cy = Math.round(mm[1] * PPM);
+        var x0 = mm[0] * PPM, y0 = mm[1] * PPM;
+        if (align) {
+          var nx = x0 / CW - 0.5, ny = y0 / CH - 0.5;
+          x0 += align[0] + align[1] * nx + align[2] * ny;
+          y0 += align[3] + align[4] * nx + align[5] * ny;
+        }
+        var cx = Math.round(x0), cy = Math.round(y0);
         var roi = [];
         for (var ry = -half; ry <= half; ry++) {
           var yy = cy + ry; if (yy < 0 || yy >= CH) continue;
@@ -1359,15 +1502,17 @@ small{font-size:.86em;}
     var det = detectLayoutFromImage(gray, thr);
     var chosen = det.layout || activeLayout;
     var detected = !!det.layout && (det.layout.qCount !== activeLayout.qCount || det.layout.optCount !== activeLayout.optCount);
-    var items = measureCanonical(gray, chosen);
+    var align = refineBubbleGrid(gray, chosen, thr);
+    var items = measureCanonical(gray, chosen, align);
     var answers = items.map(function (it) { return it.choice; });
-    return { warped: warped, items: items, answers: answers, H: H, layout: chosen, autoLayout: detected, layoutAvg: det.avg };
+    return { warped: warped, items: items, answers: answers, H: H, layout: chosen, autoLayout: detected, layoutAvg: det.avg, align: align };
   }
 
   /* ============================================================
      8. 사진 채점 흐름
      ============================================================ */
-  var scan = { source: null, srcW: 0, srcH: 0, points: null, auto: false, dragIndex: -1, handleR: 16, stream: null, warped: null };
+  var scan = { source: null, srcW: 0, srcH: 0, points: null, auto: false, dragIndex: -1, handleR: 16, stream: null, warped: null,
+               autoTimer: null, autoHits: 0, lastAuto: null, autoCanvas: null, capturing: false };
   var currentResult = null;
   var currentTab = 'print';
 
@@ -1404,11 +1549,25 @@ small{font-size:.86em;}
     loadImageBlob(blob).then(function (img) {
       setSourceFromImage(img);
       showBusy(false);
-      enterAdjust();
+      autoRoute();
     }).catch(function () {
       showBusy(false);
       toast('사진을 열 수 없습니다. JPG/PNG 사진으로 다시 시도해 주세요.', 'err');
     });
+  }
+  /* 자동 인식에 성공하면 모서리 확인 단계를 건너뛰고 곧바로 채점 결과로 간다.
+     못 찾았을 때만 모서리 맞추기 화면을 보여 준다. */
+  function autoRoute() {
+    if (!scan.source) return;
+    var det = detectMarkers(scan.source);
+    if (det.ok) {
+      scan.points = det.points; scan.auto = true;
+      readCurrent();
+    } else {
+      scan.points = defaultPoints(scan.srcW, scan.srcH); scan.auto = false;
+      showAdjustView();
+      toast('마커를 자동으로 못 찾아 모서리를 직접 맞춰 주세요.', 'err');
+    }
   }
   function onFilePicked(e) {
     var f = e.target.files && e.target.files[0];
@@ -1418,7 +1577,60 @@ small{font-size:.86em;}
 
   /* --- 실시간 카메라 --- */
   function showCamError(msg) { var e = byId('camError'); e.textContent = msg; e.hidden = false; }
+  function setCamAutoStatus(text, ok) {
+    var el = byId('camAutoStatus'); if (!el) return;
+    el.textContent = text;
+    el.className = 'cam-auto-status' + (ok ? ' ok' : '');
+  }
+  function stopAutoScanTimer() {
+    if (scan.autoTimer) { clearInterval(scan.autoTimer); scan.autoTimer = null; }
+    scan.autoHits = 0; scan.lastAuto = null;
+  }
+  function startAutoScanTimer() {
+    stopAutoScanTimer();
+    setCamAutoStatus('답안지를 비추면 자동으로 인식·촬영합니다', false);
+    scan.autoTimer = setInterval(autoScanTick, 420);
+  }
+  /* 실시간 카메라 자동 스캔: 작은 프레임에서 4개 마커를 찾고,
+     두 프레임 연속 같은 자리에 안정적으로 잡히면 자동으로 촬영해 바로 채점한다. */
+  function autoScanTick() {
+    try {
+      if (!scan.stream || scan.capturing) return;
+      var v = byId('camVideo'); if (!v || !v.videoWidth || !v.videoHeight) return;
+      var chk = byId('chkAutoScan');
+      if (chk && !chk.checked) { scan.autoHits = 0; scan.lastAuto = null; setCamAutoStatus('자동 촬영 꺼짐 — [● 촬영]을 눌러 주세요', false); return; }
+      var w = 480, h = Math.max(2, Math.round(v.videoHeight * w / v.videoWidth));
+      var c = scan.autoCanvas;
+      if (!c) { c = document.createElement('canvas'); scan.autoCanvas = c; }
+      if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+      var cx2 = c.getContext('2d', { willReadFrequently: true });
+      cx2.drawImage(v, 0, 0, w, h);
+      var det = detectMarkers(c);
+      if (!det.ok) { scan.autoHits = 0; scan.lastAuto = null; setCamAutoStatus('답안지 네 모서리 마커를 프레임 안에 맞춰 주세요', false); return; }
+      var info = quadAreaInfo(det.points);
+      var areaFrac = info.area / (w * h);
+      if (!info.convexClockwise || areaFrac < 0.10) { scan.autoHits = 0; scan.lastAuto = null; setCamAutoStatus('답안지를 조금 더 가까이 · 반듯하게 맞춰 주세요', false); return; }
+      var nx = det.points.map(function (p) { return [p.x / w, p.y / h]; });
+      var stable = false;
+      if (scan.lastAuto) {
+        var md = 0;
+        for (var i = 0; i < 4; i++) md = Math.max(md, Math.hypot(nx[i][0] - scan.lastAuto[i][0], nx[i][1] - scan.lastAuto[i][1]));
+        stable = md < 0.035;
+      }
+      scan.lastAuto = nx;
+      if (stable) scan.autoHits++; else scan.autoHits = 1;
+      if (scan.autoHits >= 2) {
+        scan.capturing = true;
+        setCamAutoStatus('✓ 네 모서리 인식 — 자동 촬영!', true);
+        setTimeout(function () { captureFromVideo(); }, 50);
+        return;
+      }
+      setCamAutoStatus('✓ 네 모서리 인식됨 — 잠시 고정해 주세요…', true);
+    } catch (e) { /* 자동 스캔 오류는 무시하고 수동 촬영은 그대로 사용 가능 */ }
+  }
   function stopLiveCamera() {
+    stopAutoScanTimer();
+    scan.capturing = false;
     if (scan.stream) { try { scan.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} scan.stream = null; }
     var v = byId('camVideo');
     if (v) { try { v.pause(); } catch (e2) {} v.srcObject = null; }
@@ -1438,6 +1650,7 @@ small{font-size:.86em;}
         var v = byId('camVideo'); v.srcObject = stream;
         box.hidden = false;
         try { v.play(); } catch (e) {}
+        startAutoScanTimer();
       })
       .catch(function (err) {
         stopLiveCamera();
@@ -1446,7 +1659,7 @@ small{font-size:.86em;}
   }
   function captureFromVideo() {
     var v = byId('camVideo');
-    if (!v || !v.videoWidth) { toast('카메라 영상이 아직 준비되지 않았습니다.', 'err'); return; }
+    if (!v || !v.videoWidth) { scan.capturing = false; toast('카메라 영상이 아직 준비되지 않았습니다.', 'err'); return; }
     var c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight;
     c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
     stopLiveCamera();
@@ -1454,7 +1667,7 @@ small{font-size:.86em;}
     var out = document.createElement('canvas'); out.width = Math.round(c.width * s); out.height = Math.round(c.height * s);
     out.getContext('2d').drawImage(c, 0, 0, out.width, out.height);
     scan.source = out; scan.srcW = out.width; scan.srcH = out.height;
-    enterAdjust();
+    autoRoute();
   }
 
   /* --- 모서리 조정 --- */
@@ -1470,7 +1683,7 @@ small{font-size:.86em;}
     var n = byId('adjustStatus');
     if (scan.auto) {
       n.className = 'notice ok';
-      n.innerHTML = '✓ <b>네 모서리 마커를 자동으로 찾았습니다.</b> 필요하면 파란 점을 끌어 미세 조정한 뒤 <b>[이 모서리로 판독]</b>을 누르세요.';
+      n.innerHTML = '✓ <b>네 모서리 마커를 자동으로 찾았습니다.</b> 보통은 이대로 정확히 판독됩니다. 필요할 때만 파란 점을 끌어 미세 조정한 뒤 <b>[이 모서리로 판독]</b>을 누르세요.';
     } else {
       n.className = 'notice warn';
       n.innerHTML = '⚠️ <b>마커 자동 인식에 실패했습니다.</b> 네 모서리 검은 사각형의 <b>가운데</b>로 점 4개를 하나씩 끌어 맞춘 뒤 <b>[이 모서리로 판독]</b>을 눌러 주세요.';
@@ -1480,12 +1693,21 @@ small{font-size:.86em;}
     var det = detectMarkers(scan.source);
     if (det.ok) { scan.points = det.points; scan.auto = true; }
     else { scan.points = defaultPoints(scan.srcW, scan.srcH); scan.auto = false; }
+    showAdjustView();
+  }
+  function showAdjustView() {
     updateAdjustStatus();
     var c = byId('adjustCanvas'); c.width = scan.srcW; c.height = scan.srcH;
     byId('loupeCanvas').hidden = true;
     showScanStep('adjust');
     drawAdjust();
     try { byId('scanAdjust').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+  /* 결과 화면에서 ‘모서리 다시 맞추기’: 다시 자동 탐지하지 않고 현재 모서리로 조정 화면을 연다. */
+  function reopenAdjust() {
+    if (!scan.source || !scan.points) return;
+    stopLiveCamera();
+    showAdjustView();
   }
   function rerunAutoDetect(notify) {
     var det = detectMarkers(scan.source);
@@ -2007,7 +2229,12 @@ small{font-size:.86em;}
     byId('btnAdjustBack').addEventListener('click', backToInput);
     byId('btnRead').addEventListener('click', readCurrent);
     byId('btnNewScan').addEventListener('click', backToInput);
+    byId('btnAdjustAgain').addEventListener('click', reopenAdjust);
     byId('btnRestoreRead').addEventListener('click', restoreDetected);
+    byId('chkAutoScan').addEventListener('change', function () {
+      scan.autoHits = 0; scan.lastAuto = null;
+      setCamAutoStatus(this.checked ? '답안지를 비추면 자동으로 인식·촬영합니다' : '자동 촬영 꺼짐 — [● 촬영]을 눌러 주세요', false);
+    });
     byId('btnSaveResult').addEventListener('click', saveCurrentResult);
     byId('btnCsv').addEventListener('click', exportCsv);
     byId('btnClearResults').addEventListener('click', clearSavedResults);

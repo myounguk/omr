@@ -1,5 +1,5 @@
 /* OMR 채점 서비스워커 — 네트워크 우선(항상 최신) + 오프라인 캐시 폴백 */
-const CACHE_NAME = 'omr-v2';
+const CACHE_NAME = 'omr-v3';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 
 self.addEventListener('install', (event) => {
