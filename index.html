@@ -92,6 +92,11 @@ small{font-size:.86em;}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 @media(max-width:640px){.grid-2{grid-template-columns:1fr;}}
 .btn-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.preset-row{display:flex;flex-direction:column;gap:8px;margin:0 0 12px;}
+.btn.preset{width:100%;background:var(--primary-50);border-color:#8fc9c7;color:var(--primary);white-space:normal;line-height:1.35;padding:10px 12px;text-align:center;}
+.btn.preset:hover{background:#d6ebeb;}
+.btn.preset.on{background:var(--primary);border-color:var(--primary);color:#fff;}
+.preset-note{background:var(--green-50);border:1px solid #bfe3cd;color:#146238;border-radius:11px;padding:9px 12px;font-size:13px;font-weight:700;line-height:1.45;margin:0 0 12px;}
 
 /* ---------- Controls ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line-strong);background:#fff;border-radius:11px;padding:9px 14px;font-weight:700;font-size:14px;color:var(--ink);transition:background .15s,transform .05s;white-space:nowrap;text-decoration:none;}
@@ -154,6 +159,12 @@ small{font-size:.86em;}
 .sheet .colhead{position:absolute;width:8mm;text-align:center;font-size:3.4mm;font-weight:700;color:#222;line-height:1;height:3.4mm;}
 .sheet .qnum{position:absolute;text-align:right;font-size:3.9mm;font-weight:800;font-variant-numeric:tabular-nums;}
 .sheet .bubble{position:absolute;width:8.4mm;height:8.4mm;border-radius:50%;border:.55mm solid #111;display:flex;align-items:center;justify-content:center;font-size:3.0mm;font-weight:700;color:#d0d0d0;line-height:1;background:#fff;}
+/* 답안지 맨 아래 학생 이름 · 날짜 · 서명 서명란 — 버블(최대 y=274.5mm)과 아래 모서리 마커(y 277~287mm, x 10~20 / 190~200mm) 사이 x 22~188mm 공간 */
+.sheet-sig{position:absolute;left:22mm;width:166mm;top:276.4mm;height:12.4mm;border:.45mm solid #111;border-radius:1.8mm;display:flex;align-items:stretch;}
+.sheet-sig .sheet-field{padding:0 3mm;}
+.sheet-sig .sig-name{flex:1.35;}
+.sheet-sig .sig-date{flex:1;}
+.sheet-sig .sig-sign{flex:1.25;}
 
 /* ---------- Tab 2: answer key ---------- */
 .key-panel{max-width:1000px;margin:0 auto;width:100%;}
@@ -228,6 +239,19 @@ small{font-size:.86em;}
 .stat-chip.bad{background:var(--red-50);color:#9a3232;}
 .stat-chip.warn{background:var(--amber-50);color:#774700;}
 .result-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.pass-box{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;}
+.pass-badge{display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:21px;letter-spacing:.04em;padding:5px 20px;border-radius:12px;line-height:1.25;color:#fff;white-space:nowrap;}
+.pass-badge.pass{background:var(--green);box-shadow:0 3px 10px rgba(29,138,78,.28);}
+.pass-badge.fail{background:var(--red);box-shadow:0 3px 10px rgba(201,64,64,.28);}
+.pass-detail{font-size:13.5px;font-weight:800;color:#31485b;}
+.pass-mini{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;margin-left:5px;vertical-align:1px;}
+.pass-mini.pass{color:#146238;background:#d8f1e2;}
+.pass-mini.fail{color:#a12f2f;background:#fae0e0;}
+.pass-control{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+.pass-control input{width:76px!important;flex:none;text-align:center;padding:8px 8px!important;}
+.pass-chip{border:1px solid var(--line-strong);background:#fff;border-radius:999px;padding:7px 11px;font-size:12.5px;font-weight:800;color:#42566a;white-space:nowrap;}
+.pass-chip:hover{border-color:var(--primary);}
+.pass-chip.on{background:var(--primary);border-color:var(--primary);color:#fff;}
 .grid-legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:10px;}
 .lg{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
 .lg-dot{display:inline-block;width:11px;height:11px;border-radius:50%;}
@@ -342,6 +366,10 @@ small{font-size:.86em;}
         <section class="panel">
           <h2 class="panel-title">답안지 설정</h2>
           <p class="panel-desc">여기서 입력한 내용은 ② 정답 설정의 시험 세트와 함께 저장됩니다.</p>
+          <div class="preset-row">
+            <button id="btnPresetOw" type="button" class="btn preset" title="50문항 · A~D 보기 · 합격 기준 75% 시험 세트를 만들거나 불러옵니다">⚡ 빠른 설정 · 50문항 · A~D · 75%</button>
+          </div>
+          <div class="preset-note" id="presetNote" hidden>정답 키는 이 기기에만 저장돼요. ② 정답 설정에서 한 번 입력해 두세요.</div>
           <label class="field">시험명
             <input id="inTitle" type="text" maxlength="60" autocomplete="off" placeholder="예: 수중운동지도사 자격시험">
           </label>
@@ -360,6 +388,17 @@ small{font-size:.86em;}
                 <option value="4">4지선다</option>
                 <option value="5">5지선다</option>
               </select>
+            </label>
+          </div>
+          <div class="grid-2" style="gap:10px">
+            <label class="field">보기 표기
+              <select id="inLabelStyle" aria-label="보기 표기 방식 (번호 또는 알파벳)">
+                <option value="num">①~④ 번호</option>
+                <option value="alpha">A~D 알파벳</option>
+              </select>
+            </label>
+            <label class="field">합격 기준 (%)
+              <input id="inPass" type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="0 = 사용 안 함" aria-label="합격 기준 백분율 (0이면 합격 판정 안 함)">
             </label>
           </div>
           <div class="btn-row" style="margin-bottom:12px">
@@ -414,6 +453,23 @@ small{font-size:.86em;}
             <option value="custom">문항별 점수 직접 입력</option>
           </select>
         </label>
+      </div>
+      <div class="grid-2">
+        <label class="field">보기 표기
+          <select id="keyLabelStyle" aria-label="보기 표기 방식 (번호 또는 알파벳)">
+            <option value="num">①~④ 번호</option>
+            <option value="alpha">A~D 알파벳</option>
+          </select>
+        </label>
+        <div class="field"><span>합격 기준 (%)</span>
+          <div class="pass-control" id="keyPassChips">
+            <input id="keyPass" type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="0" aria-label="합격 기준 백분율 (0이면 합격 판정 안 함)">
+            <button type="button" class="pass-chip" data-pass="0">사용 안 함</button>
+            <button type="button" class="pass-chip" data-pass="70">70%</button>
+            <button type="button" class="pass-chip" data-pass="75">75%</button>
+            <button type="button" class="pass-chip" data-pass="80">80%</button>
+          </div>
+        </div>
       </div>
       <div class="key-toolbar">
         <span class="key-progress" id="keyProgressText">정답 입력 0 / 30</span>
@@ -505,6 +561,10 @@ small{font-size:.86em;}
               <span class="big-correct" id="resCorrect">0 / 30</span>
               <span class="stat-chip" id="resScoreMax">/ 30점 만점</span>
             </div>
+            <div class="pass-box" id="resPassBox" hidden>
+              <span class="pass-badge pass" id="resPassBadge">합격</span>
+              <span class="pass-detail" id="resPassDetail"></span>
+            </div>
             <div class="result-chips" id="resChips"></div>
           </div>
         </div>
@@ -555,7 +615,7 @@ small{font-size:.86em;}
     </div>
   </section>
 
-  <p class="footer-note">OMR 채점 v1.2 · 4·5지선다 10~50문항 · 모든 데이터(시험 세트·정답·성적)는 이 기기의 브라우저 저장소에만 저장됩니다.</p>
+  <p class="footer-note">OMR 채점 v1.3 · 4·5지선다 10~50문항 · A~D 보기 · 합격 판정 · 모든 데이터(시험 세트·정답·성적)는 이 기기의 브라우저 저장소에만 저장됩니다.</p>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -580,6 +640,7 @@ small{font-size:.86em;}
   });
   var LABELS = ['①', '②', '③', '④', '⑤'];
   var DIGITS = ['1', '2', '3', '4', '5'];
+  var ALPHA_LABELS = ['A', 'B', 'C', 'D', 'E'];
   var MIN_Q = 10, MAX_Q = 50, DEFAULT_Q = 30, DEFAULT_OPT = 4;
   var ROW_START = 82;          /* 첫 행 버블 중심 y (mm) */
   var BOTTOM_EDGE = 274.5;     /* 버블 아래 끝 최대 y (mm) — 아래 마커(277~287)와 2.5mm 여유 */
@@ -638,8 +699,38 @@ small{font-size:.86em;}
   var CW = PAGE.W * PPM;       /* 840 */
   var CH = PAGE.H * PPM;       /* 1188 */
   var STORAGE_KEY = 'omr30.v1';
-  var APP_VERSION = '1.2.0';
+  var APP_VERSION = '1.3.0';
   var MARK_THRESHOLD = 0.30;   /* 이 비율 이상 칠해지면 마킹으로 판정 (실사진 실측: 빈 버블 0~5% vs 칠한 버블 57~99%) */
+  var OW_PRESET = { key: 'ow-50-a-75', name: '오픈워터 최종시험 A형', qCount: 50, optCount: 4, labelStyle: 'alpha', passPercent: 75 };
+
+  /* ============================================================
+     1-b. 보기 표기(①~⑤ 번호 / A~E 알파벳) · 합격 기준 %
+     ============================================================ */
+  function normLabelStyle(v) { return v === 'alpha' ? 'alpha' : 'num'; }
+  function normPassPercent(v) {
+    var n = Math.round(Number(v));
+    if (!isFinite(n)) return 0;
+    return Math.max(0, Math.min(100, n));
+  }
+  function choiceArray(style) { return normLabelStyle(style) === 'alpha' ? ALPHA_LABELS : LABELS; }
+  /* 답안지 인쇄용 버블 글자: 번호 표기는 숫자(1~5), 알파벳 표기는 A~E */
+  function bubbleGlyph(optIndex, style) { return normLabelStyle(style) === 'alpha' ? ALPHA_LABELS[optIndex] : DIGITS[optIndex]; }
+  /* CSV 내보내기용 답안 값: 알파벳 표기는 A~E, 번호 표기는 1~5 */
+  function csvChoice(n, style) {
+    if (!(n >= 1 && n <= 5)) return '';
+    return normLabelStyle(style) === 'alpha' ? ALPHA_LABELS[n - 1] : String(n);
+  }
+  function passInfo(score, maxScore, passPercent) {
+    var pp = normPassPercent(passPercent);
+    if (!(pp > 0) || !(maxScore > 0)) return { enabled: false, passed: false, percent: pp, pct: 0 };
+    var pct = score / maxScore * 100;
+    return { enabled: true, passed: pct + 1e-9 >= pp, percent: pp, pct: pct };
+  }
+  function passDetailText(set, qN, maxScore, pp) {
+    if (set && set.mode === 'custom') return '합격 기준 ' + pp + '% · ' + fmtScore(maxScore * pp / 100) + '점 이상 (' + fmtScore(maxScore) + '점 만점)';
+    var need = Math.ceil(qN * pp / 100 - 1e-9);
+    return '합격 기준 ' + pp + '% · ' + need + '/' + qN + '문항 이상';
+  }
 
   /* ============================================================
      2. 공용 도우미
@@ -658,6 +749,10 @@ small{font-size:.86em;}
   }
   function todayStr() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
   function optionLabel(n, optCount) { return (n >= 1 && n <= (optCount || 5)) ? LABELS[n - 1] : '—'; }
+  function optLabelWithStyle(n, optCount, style) {
+    var arr = choiceArray(style);
+    return (n >= 1 && n <= (optCount || 5)) ? arr[n - 1] : '—';
+  }
 
   var toastTimer = null;
   function toast(message, kind) {
@@ -688,7 +783,7 @@ small{font-size:.86em;}
     var q = clampQ(qCount == null ? DEFAULT_Q : qCount);
     var o = normOpt(optCount == null ? DEFAULT_OPT : optCount);
     return { id: uid('set'), name: name || '새 시험', subtitle: '', date: todayStr(),
-             qCount: q, optCount: o,
+             qCount: q, optCount: o, labelStyle: 'num', passPercent: 0, presetKey: '',
              key: zeros(q), mode: 'equal', scores: ones(q), createdAt: Date.now(), updatedAt: Date.now() };
   }
   function freshState() {
@@ -720,6 +815,10 @@ small{font-size:.86em;}
         subtitle: (typeof s.subtitle === 'string') ? s.subtitle : '',
         date: (typeof s.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.date)) ? s.date : todayStr(),
         qCount: q, optCount: o,
+        /* 기존 세트(필드 없음)는 번호 표기(①~④) · 합격 판정 없음(0)으로 그대로 이전된다 */
+        labelStyle: normLabelStyle(s.labelStyle),
+        passPercent: normPassPercent(s.passPercent),
+        presetKey: (typeof s.presetKey === 'string') ? s.presetKey : '',
         key: key,
         mode: (s.mode === 'hundred' || s.mode === 'custom' || s.mode === 'equal') ? s.mode : 'equal',
         scores: scores,
@@ -737,6 +836,8 @@ small{font-size:.86em;}
           id: (typeof r.id === 'string' && r.id) ? r.id : uid('r'),
           setId: r.setId, examName: r.examName || '', name: r.name || '', studentNo: r.studentNo || '',
           qCount: rq, optCount: ro, total: rq,
+          labelStyle: normLabelStyle(r.labelStyle),
+          passPercent: normPassPercent(r.passPercent),
           answers: normalizeAnswers(r.answers, rq, ro), score: Number(r.score) || 0, maxScore: Number(r.maxScore) || 0,
           correct: Number(r.correct) || 0,
           details: (Array.isArray(r.details) && r.details.length === rq) ? r.details.map(function (b) { return !!b; }) : null,
@@ -823,7 +924,9 @@ small{font-size:.86em;}
   /* ============================================================
      5. 답안지 인쇄 탭
      ============================================================ */
-  function buildSheet(L) {
+  function buildSheet(L, labelStyle) {
+    var style = normLabelStyle(labelStyle);
+    var headLabels = choiceArray(style);
     var sheet = byId('sheet');
     sheet.innerHTML = '';
 
@@ -851,10 +954,11 @@ small{font-size:.86em;}
 
     var R = L.bubbleR;
     var headW = Math.min(8, L.bubblePitch);
+    var bubFont = style === 'alpha' ? L.bubbleFont * 1.14 : L.bubbleFont;
     for (var col = 0; col < L.cols; col++) {
       for (var o = 0; o < L.optCount; o++) {
         var cx = bubbleCenterMM(L, col * L.rows, o)[0];
-        var h = document.createElement('div'); h.className = 'colhead'; h.textContent = LABELS[o];
+        var h = document.createElement('div'); h.className = 'colhead'; h.textContent = headLabels[o];
         h.style.left = (cx - headW / 2) + 'mm'; h.style.top = COLHEAD_TOP + 'mm';
         h.style.width = headW + 'mm'; h.style.height = L.colHeadFont + 'mm'; h.style.lineHeight = '1';
         h.style.fontSize = L.colHeadFont + 'mm';
@@ -873,15 +977,25 @@ small{font-size:.86em;}
           var mm = bubbleCenterMM(L, q, o2);
           var b = document.createElement('div'); b.className = 'bubble';
           b.setAttribute('data-q', String(q + 1)); b.setAttribute('data-opt', String(o2 + 1));
-          b.textContent = DIGITS[o2];
+          b.textContent = bubbleGlyph(o2, style);
           b.style.left = (mm[0] - R) + 'mm'; b.style.top = (mm[1] - R) + 'mm';
           b.style.width = (2 * R) + 'mm'; b.style.height = (2 * R) + 'mm';
           b.style.borderWidth = L.bubbleBorder + 'mm';
-          b.style.fontSize = L.bubbleFont + 'mm';
+          b.style.fontSize = bubFont + 'mm';
           sheet.appendChild(b);
         }
       }
     }
+
+    /* 맨 아래 서명란: 학생 이름 · 날짜 · 서명.
+       y 276.4~288.8mm, x 22~188mm — 버블(아래 끝 274.5mm)과 아래 모서리 마커(x 10~20 / 190~200mm, y 277~287mm)를
+       전혀 가리지 않는 자리이며, layoutFor() 버블 좌표에는 관여하지 않는다. */
+    var sig = document.createElement('div'); sig.className = 'sheet-sig'; sig.id = 'sheetSig';
+    sig.innerHTML =
+      '<div class="sheet-field sig-name"><span class="flabel">학생 이름</span><span class="fline"></span></div>' +
+      '<div class="sheet-field sig-date"><span class="flabel">날짜</span><span class="fline"></span></div>' +
+      '<div class="sheet-field sig-sign"><span class="flabel">서명</span><span class="fline"></span></div>';
+    sheet.appendChild(sig);
   }
 
   function formatKoreanDate(iso) {
@@ -902,7 +1016,7 @@ small{font-size:.86em;}
     byId('sheetSub').textContent = String(set.subtitle || '').trim();
     byId('sheetDate').textContent = formatKoreanDate(set.date);
     var nl = byId('sheetNoteLayout');
-    if (nl) nl.textContent = '총 ' + set.qCount + '문항 · ' + set.optCount + '지선다';
+    if (nl) nl.textContent = '총 ' + set.qCount + '문항 · ' + (normLabelStyle(set.labelStyle) === 'alpha' ? ('A~' + ALPHA_LABELS[set.optCount - 1] + ' ') : '') + set.optCount + '지선다';
   }
 
   var sheetFitRaf = 0;
@@ -929,14 +1043,15 @@ small{font-size:.86em;}
      ============================================================ */
   function buildKeyGrid(set) {
     var grid = byId('keyGrid'); grid.innerHTML = '';
+    var arr = choiceArray(set.labelStyle);
     for (var q = 0; q < set.qCount; q++) {
       var row = document.createElement('div'); row.className = 'key-row'; row.setAttribute('data-q', String(q));
       var num = document.createElement('span'); num.className = 'key-num'; num.textContent = String(q + 1); row.appendChild(num);
       for (var o = 1; o <= set.optCount; o++) {
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'key-opt'; b.setAttribute('data-q', String(q)); b.setAttribute('data-opt', String(o));
-        b.textContent = LABELS[o - 1];
-        b.setAttribute('aria-label', (q + 1) + '번 ' + o + '번 정답');
+        b.textContent = arr[o - 1];
+        b.setAttribute('aria-label', (q + 1) + '번 ' + arr[o - 1] + ' 정답');
         row.appendChild(b);
       }
       var sc = document.createElement('span'); sc.className = 'key-score'; row.appendChild(sc);
@@ -987,6 +1102,8 @@ small{font-size:.86em;}
     byId('keyProgressText').textContent = '정답 입력 ' + filled + ' / ' + set.qCount;
     byId('keyProgress').firstElementChild.style.width = Math.round(filled / Math.max(1, set.qCount) * 100) + '%';
     byId('keyTotalText').textContent = totalScoreText(set);
+    var noteEl = byId('presetNote');
+    if (noteEl) noteEl.hidden = filled > 0;
   }
 
   function renderSetSelect() {
@@ -1008,6 +1125,42 @@ small{font-size:.86em;}
     byId('setChip').textContent = set.name || '시험 세트';
   }
   function layoutBadgeText(q, o) { return q + '문항 · ' + o + '지선다'; }
+  function badgeTextFor(q, o, style, passPercent) {
+    var t = layoutBadgeText(q, o);
+    if (normLabelStyle(style) === 'alpha') t += ' · A~' + ALPHA_LABELS[o - 1];
+    var pp = normPassPercent(passPercent);
+    if (pp > 0) t += ' · 합격 ' + pp + '%';
+    return t;
+  }
+  function syncLabelStyleOptions() {
+    var set = activeSet();
+    var lastNum = LABELS[set.optCount - 1], lastAlpha = ALPHA_LABELS[set.optCount - 1];
+    [byId('inLabelStyle'), byId('keyLabelStyle')].forEach(function (sel) {
+      if (!sel) return;
+      if (sel.options.length >= 2) {
+        sel.options[0].textContent = '①~' + lastNum + ' 번호';
+        sel.options[1].textContent = 'A~' + lastAlpha + ' 알파벳';
+      }
+      sel.value = normLabelStyle(set.labelStyle);
+    });
+  }
+  function syncPassControls(force) {
+    var set = activeSet();
+    var pp = normPassPercent(set.passPercent);
+    var str = pp > 0 ? String(pp) : '';
+    ['inPass', 'keyPass'].forEach(function (id) {
+      var el = byId(id); if (!el) return;
+      if (force === true || document.activeElement !== el) el.value = str;
+    });
+    var chips = byId('keyPassChips');
+    if (chips) $$('.pass-chip', chips).forEach(function (b) {
+      b.classList.toggle('on', Number(b.getAttribute('data-pass')) === pp);
+    });
+    var pb = byId('btnPresetOw');
+    if (pb) pb.classList.toggle('on', set.presetKey === OW_PRESET.key && set.qCount === OW_PRESET.qCount && set.optCount === OW_PRESET.optCount && normLabelStyle(set.labelStyle) === OW_PRESET.labelStyle && pp === OW_PRESET.passPercent);
+    var note = byId('presetNote');
+    if (note) note.hidden = set.key.some(function (k) { return k > 0; });
+  }
   function syncConfigControls() {
     var set = activeSet();
     var c = byId('inCount'), o = byId('inOpts');
@@ -1016,22 +1169,25 @@ small{font-size:.86em;}
     var eq = byId('optModeEqual'), hu = byId('optModeHundred');
     if (eq) eq.textContent = '문항당 1점 (' + set.qCount + '점 만점)';
     if (hu) hu.textContent = '100점 만점 균등 배점 (문항당 ' + fmtPts(100 / set.qCount) + '점)';
+    syncLabelStyleOptions();
+    syncPassControls();
+    var arr = choiceArray(set.labelStyle);
     var hint = byId('keyHint');
-    if (hint) hint.textContent = '각 문항의 정답을 ' + LABELS[0] + '~' + LABELS[set.optCount - 1] + ' 중에서 누르세요. 같은 번호를 다시 누르면 지워집니다. 입력하는 즉시 이 기기에 저장됩니다.';
-    var bt = layoutBadgeText(set.qCount, set.optCount);
+    if (hint) hint.textContent = '각 문항의 정답을 ' + arr[0] + '~' + arr[set.optCount - 1] + ' 중에서 누르세요. 같은 번호를 다시 누르면 지워집니다. 입력하는 즉시 이 기기에 저장됩니다.';
+    var bt = badgeTextFor(set.qCount, set.optCount, set.labelStyle, set.passPercent);
     ['printBadge', 'keyBadge', 'scanBadge'].forEach(function (id) { var el = byId(id); if (el) el.textContent = bt; });
-    var bs = byId('brandSub'); if (bs) bs.textContent = set.optCount + '지선다 · ' + set.qCount + '문항 · A4 답안지';
-    document.title = 'OMR 채점 · ' + set.optCount + '지선다 ' + set.qCount + '문항';
+    var bs = byId('brandSub'); if (bs) bs.textContent = (normLabelStyle(set.labelStyle) === 'alpha' ? 'A~' + ALPHA_LABELS[set.optCount - 1] + ' · ' : '') + set.optCount + '지선다 · ' + set.qCount + '문항 · A4 답안지';
+    document.title = 'OMR 채점 · ' + (normLabelStyle(set.labelStyle) === 'alpha' ? 'A~' + ALPHA_LABELS[set.optCount - 1] + ' ' : '') + set.optCount + '지선다 ' + set.qCount + '문항';
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute('content', '4·5지선다 10~50문항 OMR 답안지 인쇄 · 정답 설정 · 카메라/사진 자동 채점 웹앱');
   }
   var builtLayoutKey = '';
   function ensureLayoutBuilt() {
     var set = activeSet();
-    var key = set.qCount + 'x' + set.optCount;
+    var key = set.qCount + 'x' + set.optCount + 'x' + normLabelStyle(set.labelStyle);
     if (builtLayoutKey === key) return;
     builtLayoutKey = key;
-    buildSheet(layoutFor(set.qCount, set.optCount));
+    buildSheet(layoutFor(set.qCount, set.optCount), set.labelStyle);
     buildKeyGrid(set);
   }
   function syncAllForSet() {
@@ -1838,15 +1994,18 @@ small{font-size:.86em;}
     if (!currentResult) return '';
     return JSON.stringify([currentResult.name, currentResult.studentNo, currentResult.answers]);
   }
-  function statusText(it) {
-    if (it.status === 'ok') return LABELS[it.choice - 1];
-    if (it.status === 'multi') return '복수 ' + it.marked.map(function (n) { return LABELS[n - 1]; }).join('');
+  function statusText(it, style) {
+    var arr = choiceArray(style);
+    if (it.status === 'ok') return arr[it.choice - 1];
+    if (it.status === 'multi') return '복수 ' + it.marked.map(function (n) { return arr[n - 1]; }).join('');
     return '미응답';
   }
   function renderResultGrid(set, g) {
     var grid = byId('resultGrid');
     var frag = document.createDocumentFragment();
     var qN = currentResult.qCount || set.qCount, optN = currentResult.optCount || set.optCount;
+    var style = normLabelStyle(set.labelStyle);
+    var arr = choiceArray(style);
     for (var q = 0; q < qN; q++) {
       var ans = currentResult.answers[q];
       var key = (q < set.qCount && set.key[q] >= 1 && set.key[q] <= optN) ? set.key[q] : 0;
@@ -1866,8 +2025,8 @@ small{font-size:.86em;}
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'opt-btn';
         b.setAttribute('data-q', String(q)); b.setAttribute('data-opt', String(o));
-        b.textContent = String(o);
-        b.setAttribute('aria-label', (q + 1) + '번 ' + o + '번 답');
+        b.textContent = style === 'alpha' ? ALPHA_LABELS[o - 1] : String(o);
+        b.setAttribute('aria-label', (q + 1) + '번 ' + arr[o - 1] + ' 답');
         b.setAttribute('aria-pressed', ans === o ? 'true' : 'false');
         if (ans === o) b.classList.add('selected');
         if (key === o && ans !== o) b.classList.add('is-key');
@@ -1886,7 +2045,7 @@ small{font-size:.86em;}
         var fl = document.createElement('span'); fl.className = 'qflag'; fl.textContent = flags.join(' · '); foot.appendChild(fl);
       }
       if (key > 0 && !g.flags[q]) {
-        var kt = document.createElement('span'); kt.className = 'qkey'; kt.textContent = '정답 ' + LABELS[key - 1];
+        var kt = document.createElement('span'); kt.className = 'qkey'; kt.textContent = '정답 ' + arr[key - 1];
         foot.appendChild(kt);
         foot.style.display = 'flex';
       } else if (flags.length) {
@@ -1903,10 +2062,12 @@ small{font-size:.86em;}
     if (scan.warped) {
       try { img.src = scan.warped.toDataURL('image/jpeg', 0.72); img.hidden = false; } catch (e) { img.hidden = true; }
     } else { img.hidden = true; }
+    var style = normLabelStyle(currentSetForResult().labelStyle);
+    var arr = choiceArray(style);
     var optN = currentResult.optCount || 4;
     var qN = currentResult.qCount || currentResult.detected.length;
     var headHtml = '<tr><th>문항</th>';
-    for (var ho = 0; ho < optN; ho++) headHtml += '<th>' + LABELS[ho] + '</th>';
+    for (var ho = 0; ho < optN; ho++) headHtml += '<th>' + arr[ho] + '</th>';
     headHtml += '<th>판독</th></tr>';
     var html = '<table class="fill-table"><thead>' + headHtml + '</thead><tbody>';
     for (var q = 0; q < qN; q++) {
@@ -1916,7 +2077,7 @@ small{font-size:.86em;}
         var v = it.fills[o];
         html += '<td class="' + (v >= MARK_THRESHOLD ? 'hot' : '') + '">' + Math.round(v * 100) + '%</td>';
       }
-      html += '<td>' + escHtml(statusText(it)) + '</td></tr>';
+      html += '<td>' + escHtml(statusText(it, style)) + '</td></tr>';
     }
     html += '</tbody></table>';
     byId('fillTableWrap').innerHTML = html;
@@ -1940,15 +2101,18 @@ small{font-size:.86em;}
     var qN = currentResult.qCount || set.qCount, optN = currentResult.optCount || set.optCount;
     var g = gradeAnswers(currentResult.answers, set, qN, optN);
     var pct = g.maxScore > 0 ? Math.max(0, Math.min(100, g.score / g.maxScore * 100)) : 0;
+    var hasKey = set.key.some(function (k) { return k > 0; });
+    var pass = passInfo(g.score, g.maxScore, set.passPercent);
+    if (!hasKey) pass.enabled = false;
     var ring = byId('scoreRing');
     ring.style.setProperty('--p', pct.toFixed(1));
     ring.classList.remove('good', 'mid', 'bad');
-    ring.classList.add(pct >= 80 ? 'good' : (pct >= 60 ? 'mid' : 'bad'));
+    ring.classList.add(pass.enabled ? (pass.passed ? 'good' : 'bad') : (pct >= 80 ? 'good' : (pct >= 60 ? 'mid' : 'bad')));
     byId('resScore').textContent = fmtScore(g.score);
     byId('resScoreMax').textContent = '/ ' + fmtScore(g.maxScore) + '점 만점';
     byId('resCorrect').textContent = g.correct + ' / ' + qN;
     byId('resExamName').textContent = set.name || '시험';
-    var rb = byId('resBadge'); if (rb) rb.textContent = layoutBadgeText(qN, optN);
+    var rb = byId('resBadge'); if (rb) rb.textContent = badgeTextFor(qN, optN, set.labelStyle, set.passPercent);
     var multi = 0, blank = 0, corrected = 0;
     currentResult.detected.forEach(function (it) { if (it.status === 'multi') multi++; else if (it.status === 'blank') blank++; });
     currentResult.corrected.forEach(function (c) { if (c) corrected++; });
@@ -1958,7 +2122,15 @@ small{font-size:.86em;}
       '<span class="stat-chip' + (multi ? ' warn' : '') + '">복수마킹 ' + multi + '</span>' +
       '<span class="stat-chip' + (blank ? ' warn' : '') + '">미응답 ' + blank + '</span>' +
       (corrected ? '<span class="stat-chip">직접 수정 ' + corrected + '</span>' : '');
-    var hasKey = set.key.some(function (k) { return k > 0; });
+    var passBox = byId('resPassBox'), passBadge = byId('resPassBadge'), passDetail = byId('resPassDetail');
+    if (pass.enabled) {
+      passBox.hidden = false;
+      passBadge.textContent = pass.passed ? '합격' : '불합격';
+      passBadge.className = 'pass-badge ' + (pass.passed ? 'pass' : 'fail');
+      passDetail.textContent = passDetailText(set, qN, g.maxScore, pass.percent);
+    } else {
+      passBox.hidden = true;
+    }
     var mismatch = (set.qCount !== qN || set.optCount !== optN);
     var warn = byId('resultKeyWarn');
     if (mismatch) {
@@ -1990,6 +2162,7 @@ small{font-size:.86em;}
       setId: set.id, examName: set.name || '', examMode: set.mode,
       name: String(currentResult.name || '').trim(), studentNo: String(currentResult.studentNo || '').trim(),
       qCount: qN, optCount: optN, total: qN,
+      labelStyle: normLabelStyle(set.labelStyle), passPercent: normPassPercent(set.passPercent),
       answers: currentResult.answers.slice(), score: round1(g.score), maxScore: round1(g.maxScore),
       correct: g.correct, details: g.flags.slice(), savedAt: new Date().toISOString()
     };
@@ -2040,9 +2213,11 @@ small{font-size:.86em;}
       var when = isNaN(d.getTime()) ? '' : (pad2(d.getMonth() + 1) + '/' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()));
       var nm = escHtml(r.name || '이름 없음');
       var no = r.studentNo ? '<span class="saved-no">' + escHtml(r.studentNo) + '</span>' : '';
+      var pInfo = passInfo(r.score, r.maxScore, set.passPercent);
+      var pBadge = pInfo.enabled ? '<span class="pass-mini ' + (pInfo.passed ? 'pass' : 'fail') + '">' + (pInfo.passed ? '합격' : '불합격') + '</span>' : '';
       return '<div class="saved-row" data-id="' + escHtml(r.id) + '">' +
         '<div class="saved-who"><span class="saved-name">' + nm + '</span>' + no + '</div>' +
-        '<div class="saved-score">' + fmtScore(r.score) + '점 <span class="saved-cnt">' + r.correct + '/' + r.total + '</span></div>' +
+        '<div class="saved-score">' + fmtScore(r.score) + '점 <span class="saved-cnt">' + r.correct + '/' + r.total + '</span>' + pBadge + '</div>' +
         '<div class="saved-when">' + when + '</div>' +
         '<button type="button" class="icon-btn" data-act="del" aria-label="성적 삭제" title="삭제">✕</button></div>';
     }).join('');
@@ -2057,16 +2232,19 @@ small{font-size:.86em;}
     if (!rows.length) { toast('내보낼 성적이 없습니다. 먼저 [결과 저장]을 눌러 주세요.', 'err'); return; }
     var qCols = set.qCount;
     rows.forEach(function (r) { var rn = r.qCount || r.total || 0; if (rn > qCols) qCols = rn; });
-    var header = ['번호', '이름', '학년·반', '점수', '만점', '맞은수', '총문항', '응시시각'];
+    var header = ['번호', '이름', '학년·반', '점수', '만점', '맞은수', '총문항', '합격여부', '응시시각'];
     for (var q = 1; q <= qCols; q++) header.push(q + '번');
     for (var q2 = 1; q2 <= qCols; q2++) header.push(q2 + '번 정오');
     var lines = [header.map(csvCell).join(',')];
     rows.forEach(function (r, i) {
       var d = new Date(r.savedAt);
       var when = isNaN(d.getTime()) ? '' : (d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()));
-      var cells = [i + 1, r.name || '', r.studentNo || '', fmtScore(r.score), fmtScore(r.maxScore), r.correct, r.total, when];
+      var pInfo = passInfo(r.score, r.maxScore, set.passPercent);
+      var passText = pInfo.enabled ? (pInfo.passed ? '합격' : '불합격') : '';
+      var rStyle = normLabelStyle(r.labelStyle);
+      var cells = [i + 1, r.name || '', r.studentNo || '', fmtScore(r.score), fmtScore(r.maxScore), r.correct, r.total, passText, when];
       var rq = r.qCount || r.total || 0, ro = r.optCount || 4;
-      for (var a = 0; a < qCols; a++) cells.push(a < rq && r.answers[a] ? r.answers[a] : '');
+      for (var a = 0; a < qCols; a++) cells.push(a < rq && r.answers[a] ? csvChoice(r.answers[a], rStyle) : '');
       for (var b = 0; b < qCols; b++) {
         if (b >= rq) { cells.push(''); continue; }
         var ok;
@@ -2092,6 +2270,56 @@ small{font-size:.86em;}
     persist(); renderSaved();
     if (currentResult) { currentResult.savedId = null; currentResult.savedSnapshot = null; updateSaveButton(); }
     toast('성적 목록을 비웠습니다.');
+  }
+
+  /* ============================================================
+     10-b. 보기 표기 · 합격 기준 변경 · 50문항 A~D 75% 빠른 설정
+     ============================================================ */
+  function setLabelStyle(v) {
+    var set = activeSet();
+    var st = normLabelStyle(v);
+    if (set.labelStyle === st) { syncConfigControls(); return; }
+    set.labelStyle = st; touchSet(set); persist();
+    syncAllForSet();
+    var arr = choiceArray(st);
+    toast('보기 표기를 ' + (st === 'alpha' ? 'A~' + arr[set.optCount - 1] + ' 알파벳' : arr[0] + '~' + arr[set.optCount - 1] + ' 번호') + '로 바꿨습니다.');
+  }
+  function setPassPercent(v, fromEl, quiet) {
+    var set = activeSet();
+    var pp = normPassPercent(v);
+    if (fromEl && fromEl.value !== '') {
+      var raw = Math.round(Number(fromEl.value));
+      if (!isFinite(raw) || raw !== pp) fromEl.value = pp > 0 ? String(pp) : '';
+    }
+    if (set.passPercent === pp) { syncPassControls(); return; }
+    set.passPercent = pp; touchSet(set); persist();
+    syncConfigControls();
+    renderSaved();
+    if (currentResult) renderResult();
+    if (!quiet) toast(pp > 0 ? ('합격 기준을 ' + pp + '%로 설정했습니다.') : '합격 기준을 사용하지 않습니다.');
+  }
+  /* ‘50문항 · A~D · 75%’ 프리셋: 이미 만든 프리셋 세트가 있으면 그 세트로 전환(정답 유지),
+     없으면 빈 정답 키로 새 세트를 만든다. 기존 세트는 건드리지 않는다. */
+  function applyOwPreset() {
+    var found = state.sets.filter(function (s) { return s.presetKey === OW_PRESET.key; })[0];
+    if (found) {
+      if (found.qCount !== OW_PRESET.qCount || found.optCount !== OW_PRESET.optCount) {
+        if (!applySetConfig(found, OW_PRESET.qCount, OW_PRESET.optCount, true)) { syncConfigControls(); return; }
+      }
+      if (found.labelStyle !== OW_PRESET.labelStyle) found.labelStyle = OW_PRESET.labelStyle;
+      if (found.passPercent !== OW_PRESET.passPercent) found.passPercent = OW_PRESET.passPercent;
+      touchSet(found);
+      state.activeSetId = found.id; persist(); syncAllForSet();
+      toast('50문항 · A~D · 75% 세트를 불러왔습니다.');
+      return;
+    }
+    var name = OW_PRESET.name, k = 2;
+    while (state.sets.some(function (s) { return s.name === name; })) name = OW_PRESET.name + ' ' + (k++);
+    var s = makeSet(name, OW_PRESET.qCount, OW_PRESET.optCount);
+    s.labelStyle = OW_PRESET.labelStyle; s.passPercent = OW_PRESET.passPercent; s.presetKey = OW_PRESET.key;
+    state.sets.push(s); state.activeSetId = s.id; persist(); syncAllForSet();
+    toast('50문항 · A~D · 75% 세트를 만들었습니다. 정답은 ② 정답 설정에서 입력하세요.');
+    try { byId('presetNote').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
   }
 
   /* ============================================================
@@ -2153,6 +2381,17 @@ small{font-size:.86em;}
     }
     byId('inCount').addEventListener('change', onConfigControlChange);
     byId('inOpts').addEventListener('change', onConfigControlChange);
+    byId('btnPresetOw').addEventListener('click', applyOwPreset);
+    byId('inLabelStyle').addEventListener('change', function (e) { setLabelStyle(e.target.value); });
+    byId('keyLabelStyle').addEventListener('change', function (e) { setLabelStyle(e.target.value); });
+    byId('inPass').addEventListener('input', function (e) { setPassPercent(e.target.value, null, true); });
+    byId('inPass').addEventListener('change', function (e) { setPassPercent(e.target.value, e.target, false); });
+    byId('keyPass').addEventListener('input', function (e) { setPassPercent(e.target.value, null, true); });
+    byId('keyPass').addEventListener('change', function (e) { setPassPercent(e.target.value, e.target, false); });
+    byId('keyPassChips').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.pass-chip') : null;
+      if (b) setPassPercent(b.getAttribute('data-pass'), null, false);
+    });
 
     /* 정답 설정 탭 */
     byId('keyGrid').addEventListener('click', function (e) {
@@ -2342,6 +2581,10 @@ small{font-size:.86em;}
       version: APP_VERSION,
       page: PAGE,
       labels: LABELS,
+      alphaLabels: ALPHA_LABELS,
+      preset: OW_PRESET,
+      passInfo: passInfo,
+      badgeTextFor: badgeTextFor,
       layoutFor: layoutFor,
       getLayout: function () { var s = activeSet(); return layoutFor(s.qCount, s.optCount); },
       geometry: {
