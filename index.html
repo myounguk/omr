@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OMR 채점 · 4·5지선다 10~50문항</title>
-<meta name="description" content="4·5지선다 10~50문항 OMR 답안지 인쇄 · 정답 설정 · 카메라/사진 자동 채점 웹앱">
+<title>OMR 채점 · 4·5지선다 5~50문항</title>
+<meta name="description" content="4·5지선다 5~50문항 OMR 답안지 인쇄 · 오픈워터 최종시험·퀴즈 프리셋 · 정답 설정 · 카메라/사진 자동 채점 웹앱">
 <meta name="theme-color" content="#0e6b6e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -92,10 +92,20 @@ small{font-size:.86em;}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 @media(max-width:640px){.grid-2{grid-template-columns:1fr;}}
 .btn-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
-.preset-row{display:flex;flex-direction:column;gap:8px;margin:0 0 12px;}
-.btn.preset{width:100%;background:var(--primary-50);border-color:#8fc9c7;color:var(--primary);white-space:normal;line-height:1.35;padding:10px 12px;text-align:center;}
-.btn.preset:hover{background:#d6ebeb;}
+.preset-box{border:1px solid #b9dcd9;background:#f4fafa;border-radius:12px;padding:10px 10px 9px;margin:0 0 12px;}
+.preset-head{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:14.5px;font-weight:800;color:var(--primary);margin:0 0 6px;}
+.preset-head small{font-size:11.5px;font-weight:700;color:#4a6272;}
+.preset-group-label{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;font-size:12px;font-weight:800;color:#3c5466;margin:7px 0 4px;}
+.preset-group-label span{font-size:11px;font-weight:700;color:#5d7485;}
+.preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.btn.preset{width:100%;background:#fff;border-color:#8fc9c7;color:var(--primary);white-space:normal;line-height:1.28;padding:8px 8px;text-align:center;font-size:13.5px;flex-direction:column;gap:1px;min-width:0;}
+.btn.preset span{display:block;font-size:11px;font-weight:700;color:#4a6272;line-height:1.25;}
+.btn.preset:hover{background:var(--primary-50);}
 .btn.preset.on{background:var(--primary);border-color:var(--primary);color:#fff;}
+.btn.preset.on span{color:#dff1f1;}
+.preset-quiz{margin-top:6px;border-top:1px dashed #a9cdcb;padding-top:6px;}
+.preset-quiz summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--primary);padding:3px 0;line-height:1.35;}
+.preset-quiz summary small{font-size:11.5px;font-weight:700;color:#4a6272;}
 .preset-note{background:var(--green-50);border:1px solid #bfe3cd;color:#146238;border-radius:11px;padding:9px 12px;font-size:13px;font-weight:700;line-height:1.45;margin:0 0 12px;}
 
 /* ---------- Controls ---------- */
@@ -171,21 +181,30 @@ small{font-size:.86em;}
    아래쪽 두 모서리 마커(x 10~20 / 190~200mm)와 서명란을 전혀 가리지 않는다. */
 .sheet .bubble.manual{border-color:#666;background:#f1f4f5;color:#d2d7d9;}
 .sheet .qtag{position:absolute;height:2.1mm;line-height:2.1mm;font-size:1.8mm;font-weight:800;text-align:center;color:#333;background:#edf0f2;border-radius:.7mm;letter-spacing:-.02em;white-space:nowrap;}
-.sheet-manual{position:absolute;left:22mm;width:166mm;top:249.8mm;height:23.4mm;border:.45mm solid #111;border-radius:1.8mm;display:flex;align-items:stretch;background:#fff;}
+.sheet-manual{position:absolute;left:22mm;width:166mm;top:249.8mm;height:23.4mm;border:.45mm solid #111;border-radius:1.8mm;display:flex;align-items:stretch;background:#fff;--mhbox:10.4mm;--mhgap:4.4mm;--mhgap2:3.4mm;}
 .sheet-manual .mh-panel{flex:1 1 0;min-width:0;display:flex;flex-direction:column;padding:1.5mm 2.6mm 1.2mm;}
 .sheet-manual .mh-panel+.mh-panel{border-left:.3mm solid #111;}
 .sheet-manual.single .mh-panel{max-width:112mm;}
 .sheet-manual .mh-head{display:flex;align-items:baseline;justify-content:space-between;gap:2mm;height:4.4mm;line-height:4.4mm;white-space:nowrap;}
 .sheet-manual .mh-title{font-size:3.3mm;font-weight:800;letter-spacing:-.01em;}
 .sheet-manual .mh-hint{font-size:2.5mm;font-weight:700;color:#444;}
-.sheet-manual .mh-row{display:flex;align-items:flex-start;justify-content:center;margin-top:.9mm;height:14.8mm;}
-.sheet-manual .mh-row.numrow{gap:4.4mm;}
-.sheet-manual .mh-row.letrow{gap:3.4mm;}
+.sheet-manual .mh-row{display:flex;align-items:flex-start;justify-content:center;margin-top:.9mm;height:calc(var(--mhbox) + 4.4mm);}
+.sheet-manual .mh-row.numrow{gap:var(--mhgap);}
+.sheet-manual .mh-row.letrow{gap:var(--mhgap2);}
 .sheet-manual .mh-item{display:flex;flex-direction:column;align-items:center;flex:none;}
 .sheet-manual .mh-sub{height:3.0mm;line-height:3.0mm;font-size:2.6mm;font-weight:800;color:#222;margin-bottom:.5mm;}
-.sheet-manual .mh-box{display:block;width:10.4mm;height:10.4mm;border:.4mm solid #111;border-radius:.8mm;background:#fff;}
-.sheet-manual .mh-inline{flex-direction:row;align-items:center;gap:1.1mm;height:10.4mm;margin-top:3.5mm;}
+.sheet-manual .mh-box{display:block;width:var(--mhbox);height:var(--mhbox);border:.4mm solid #111;border-radius:.8mm;background:#fff;}
+.sheet-manual .mh-inline{flex-direction:row;align-items:center;gap:1.1mm;height:var(--mhbox);margin-top:3.5mm;}
 .sheet-manual .mh-letter{font-size:3.6mm;font-weight:800;line-height:1;width:3.4mm;text-align:center;}
+/* 수기 문항이 3개 이상일 때: 한 줄에 3~4개 패널이 들어가도록 칸·글자를 자동 축소 (A4 1장 유지) */
+.sheet-manual.many .mh-panel{padding:1.2mm 2.0mm 1.0mm;}
+.sheet-manual.many .mh-head{height:3.8mm;line-height:3.8mm;gap:1.2mm;}
+.sheet-manual.many .mh-title{font-size:2.7mm;}
+.sheet-manual.many .mh-hint{font-size:2.05mm;}
+.sheet-manual.many .mh-row{margin-top:.6mm;height:calc(var(--mhbox) + 4.0mm);}
+.sheet-manual.many .mh-sub{height:2.4mm;line-height:2.4mm;font-size:2.05mm;margin-bottom:.3mm;}
+.sheet-manual.many .mh-inline{margin-top:2.8mm;gap:.7mm;}
+.sheet-manual.many .mh-letter{font-size:2.6mm;width:2.4mm;}
 
 /* ---------- Tab 2: answer key ---------- */
 .key-panel{max-width:1000px;margin:0 auto;width:100%;}
@@ -416,8 +435,32 @@ small{font-size:.86em;}
         <section class="panel">
           <h2 class="panel-title">답안지 설정</h2>
           <p class="panel-desc">여기서 입력한 내용은 ② 정답 설정의 시험 세트와 함께 저장됩니다.</p>
-          <div class="preset-row">
-            <button id="btnPresetOw" type="button" class="btn preset" title="50문항 · A~D 보기 · 합격 기준 75% 시험 세트를 만들거나 불러옵니다">⚡ 빠른 설정 · 50문항 · A~D · 75%</button>
+          <div class="preset-box" id="presetBox">
+            <div class="preset-head">⚡ 빠른 설정 <small>실제 시험지 구조에 맞춘 답안지</small></div>
+            <div class="preset-group-label">최종시험 <span>50문항 · A~D · 75% · 수기 12번·35번</span></div>
+            <div class="preset-grid">
+              <button id="btnPresetOw" type="button" class="btn preset" data-preset="ow-50-a-75" title="오픈워터 최종시험 A형 — 50문항 · A~D · 75% · 12번(5칸)·35번(4칸) 수기 기재">최종시험 A형</button>
+              <button id="btnPresetOwB" type="button" class="btn preset" data-preset="ow-50-b-75" title="오픈워터 최종시험 B형 — 50문항 · A~D · 75% · 12번(5칸)·35번(4칸) 수기 기재">최종시험 B형</button>
+            </div>
+            <details class="preset-quiz" id="presetQuizBox">
+              <summary>퀴즈 답안지 10종 <small>(1~4 · RDP, A형·B형)</small></summary>
+              <div class="preset-group-label">A형 <span>10문항 · A~D · 75%</span></div>
+              <div class="preset-grid">
+                <button type="button" class="btn preset" data-preset="ow-quiz-1a-75" title="오픈워터 퀴즈 1-A — 10문항 · A~D · 75%">퀴즈 1-A<span>10문항</span></button>
+                <button type="button" class="btn preset" data-preset="ow-quiz-2a-75" title="오픈워터 퀴즈 2-A — 10문항 · A~D · 75%">퀴즈 2-A<span>10문항</span></button>
+                <button type="button" class="btn preset" data-preset="ow-quiz-3a-75" title="오픈워터 퀴즈 3-A — 10문항 · A~D · 75% · 9번(4칸) 수기 기재">퀴즈 3-A<span>10문항 · 9번 연결형</span></button>
+                <button type="button" class="btn preset" data-preset="ow-quiz-4a-75" title="오픈워터 퀴즈 4-A — 10문항 · A~D · 75% · 3번(1칸) 참/거짓 수기 기재">퀴즈 4-A<span>10문항 · 3번 참/거짓</span></button>
+                <button type="button" class="btn preset" data-preset="ow-rdp-quiz-a-75" title="RDP Table 및 eRDPML 퀴즈 A — 5문항 · A~D · 75%">RDP 퀴즈 A<span>5문항</span></button>
+              </div>
+              <div class="preset-group-label">B형 <span>10문항 · A~D · 75%</span></div>
+              <div class="preset-grid">
+                <button type="button" class="btn preset" data-preset="ow-quiz-1b-75" title="오픈워터 퀴즈 1-B — 10문항 · A~D · 75%">퀴즈 1-B<span>10문항</span></button>
+                <button type="button" class="btn preset" data-preset="ow-quiz-2b-75" title="오픈워터 퀴즈 2-B — 10문항 · A~D · 75%">퀴즈 2-B<span>10문항</span></button>
+                <button type="button" class="btn preset" data-preset="ow-quiz-3b-75" title="오픈워터 퀴즈 3-B — 10문항 · A~D · 75% · 9번(4칸) 수기 기재">퀴즈 3-B<span>10문항 · 9번 연결형</span></button>
+                <button type="button" class="btn preset" data-preset="ow-quiz-4b-75" title="오픈워터 퀴즈 4-B — 10문항 · A~D · 75% · 3번(1칸) 참/거짓 수기 기재">퀴즈 4-B<span>10문항 · 3번 참/거짓</span></button>
+                <button type="button" class="btn preset" data-preset="ow-rdp-quiz-b-75" title="RDP Table 및 eRDPML 퀴즈 B — 5문항 · A~D · 75%">RDP 퀴즈 B<span>5문항</span></button>
+              </div>
+            </details>
           </div>
           <div class="preset-note" id="presetNote" hidden>정답 키는 이 기기에만 저장돼요. ② 정답 설정에서 한 번 입력해 두세요.</div>
           <div class="manual-info" id="manualNote" hidden></div>
@@ -432,7 +475,7 @@ small{font-size:.86em;}
           </label>
           <div class="grid-2" style="gap:10px">
             <label class="field">문항 수
-              <select id="inCount" aria-label="문항 수 (10~50문항)"></select>
+              <select id="inCount" aria-label="문항 수 (5~50문항)"></select>
             </label>
             <label class="field">보기 수
               <select id="inOpts" aria-label="보기 수 (4지선다 또는 5지선다)">
@@ -624,7 +667,7 @@ small{font-size:.86em;}
 
       <div class="panel">
         <div id="manualCard" class="manual-card" hidden>
-          <div class="manual-card-head"><h3>연결형 수동 채점</h3><span class="manual-card-note">답안지 아래 <b>기재란</b>을 보고 O/X를 누르세요. 누르는 즉시 점수와 합격 여부가 바뀝니다.</span></div>
+          <div class="manual-card-head"><h3>연결형 · 수기 수동 채점</h3><span class="manual-card-note">답안지 아래 <b>기재란</b>을 보고 O/X를 누르세요. 누르는 즉시 점수와 합격 여부가 바뀝니다.</span></div>
           <div id="manualList" class="manual-list"></div>
         </div>
         <div class="grid-legend">
@@ -670,7 +713,7 @@ small{font-size:.86em;}
     </div>
   </section>
 
-  <p class="footer-note">OMR 채점 v1.4 · 4·5지선다 10~50문항 · A~D 보기 · 연결형 수동 채점 · 합격 판정 · 모든 데이터(시험 세트·정답·성적)는 이 기기의 브라우저 저장소에만 저장됩니다.</p>
+  <p class="footer-note">OMR 채점 v1.5 · 4·5지선다 5~50문항 · A~D 보기 · 오픈워터 최종시험·퀴즈 프리셋 · 수기 문항 수동 채점 · 합격 판정 · 모든 데이터(시험 세트·정답·성적)는 이 기기의 브라우저 저장소에만 저장됩니다.</p>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -696,7 +739,7 @@ small{font-size:.86em;}
   var LABELS = ['①', '②', '③', '④', '⑤'];
   var DIGITS = ['1', '2', '3', '4', '5'];
   var ALPHA_LABELS = ['A', 'B', 'C', 'D', 'E'];
-  var MIN_Q = 10, MAX_Q = 50, DEFAULT_Q = 30, DEFAULT_OPT = 4;
+  var MIN_Q = 5, MAX_Q = 50, DEFAULT_Q = 30, DEFAULT_OPT = 4;
   var ROW_START = 82;          /* 첫 행 버블 중심 y (mm) */
   var BOTTOM_EDGE = 274.5;     /* 버블 아래 끝 최대 y (mm) — 아래 마커(277~287)와 2.5mm 여유 */
   var COLHEAD_TOP = 73.4;      /* 열 머리 ①②③… 글자 위쪽 y (mm) */
@@ -765,15 +808,51 @@ small{font-size:.86em;}
   var CW = PAGE.W * PPM;       /* 840 */
   var CH = PAGE.H * PPM;       /* 1188 */
   var STORAGE_KEY = 'omr30.v1';
-  var APP_VERSION = '1.4.0';
+  var APP_VERSION = '1.5.0';
   var MARK_THRESHOLD = 0.30;   /* 이 비율 이상 칠해지면 마킹으로 판정 (실사진 실측: 빈 버블 0~5% vs 칠한 버블 57~99%) */
-  var OW_PRESET = { key: 'ow-50-a-75', name: '오픈워터 최종시험 A형', qCount: 50, optCount: 4, labelStyle: 'alpha', passPercent: 75 };
-  /* 오픈워터 최종시험 A형의 연결형(수기 기재) 문항 — 시험 문구·정답은 넣지 않고 번호·칸 라벨만 둔다.
-     12번: 5칸(번호 1~5), 35번: 4칸(A~D). */
+  /* 오픈워터 시험지 구조 프리셋 — 실제 시험지에서 확인한 문항 수·유형·칸 수만 담는다.
+     시험 문구·지문·보기·이미지·정답 키는 어느 프리셋에도 넣지 않는다.
+     최종시험 A·B형: 50문항 · A~D · 75% · 12번(5칸, 1~5) · 35번(4칸, A~D).
+     퀴즈 1~4 A·B형: 10문항 · A~D · 75% (3-A·3-B는 9번 연결형 4칸, 4-A·4-B는 3번 참/거짓 1칸).
+     RDP·eRDPML 퀴즈 A·B: 5문항 · A~D · 75%. */
   var OW_MANUAL_ITEMS = [
     { q: 12, label: '12번 연결형', slots: ['1', '2', '3', '4', '5'], hint: '번호 1~5' },
     { q: 35, label: '35번 연결형', slots: ['A', 'B', 'C', 'D'], hint: '번호 1~4' }
   ];
+  var OW_QUIZ3_MANUAL = [
+    { q: 9, label: '9번 연결형', slots: ['A', 'B', 'C', 'D'], hint: '번호 1~4' }
+  ];
+  var OW_QUIZ4_MANUAL = [
+    { q: 3, label: '3번 참/거짓', slots: ['3'], hint: '맞다/틀리다' }
+  ];
+  var OW_PRESETS = [
+    { key: 'ow-50-a-75', name: '오픈워터 최종시험 A형', qCount: 50, optCount: 4, labelStyle: 'alpha', passPercent: 75, manualItems: OW_MANUAL_ITEMS },
+    { key: 'ow-50-b-75', name: '오픈워터 최종시험 B형', qCount: 50, optCount: 4, labelStyle: 'alpha', passPercent: 75, manualItems: OW_MANUAL_ITEMS },
+    { key: 'ow-quiz-1a-75', name: '오픈워터 퀴즈 1-A', qCount: 10, optCount: 4, labelStyle: 'alpha', passPercent: 75, manualItems: [] },
+    { key: 'ow-quiz-2a-75', name: '오픈워터 퀴즈 2-A', qCount: 10, optCount: 4, labelStyle: 'alpha', passPercent: 75, manualItems: [] },
+    { key: 'ow-quiz-3a-75', name: '오픈워터 퀴즈 3-A', qCount: 10, optCount: 4, labelStyle: 'alpha', passPercent: 75, manualItems: OW_QUIZ3_MANUAL },
+    { key: 'ow-quiz-4a-75', name: '오픈워터 퀴즈 4-A', qCount: 10, optCount: 4, labelStyle: 'alpha', passPercent: 75, manualItems: OW_QUIZ4_MANUAL },
+    { key: 'ow-rdp-quiz-a-75', name: '오픈워터 RDP 퀴즈 A', qCount: 5, optCount: 4, labelStyle: 'alpha', passPercent: 75, manualItems: [] },
+    { key: 'ow-quiz-1b-75', name: '오픈워터 퀴즈 1-B', qCount: 10, optCount: 4, labelStyle: 'alpha', passPercent: 75, manualItems: [] },
+    { key: 'ow-quiz-2b-75', name: '오픈워터 퀴즈 2-B', qCount: 10, optCount: 4, labelStyle: 'alpha', passPercent: 75, manualItems: [] },
+    { key: 'ow-quiz-3b-75', name: '오픈워터 퀴즈 3-B', qCount: 10, optCount: 4, labelStyle: 'alpha', passPercent: 75, manualItems: OW_QUIZ3_MANUAL },
+    { key: 'ow-quiz-4b-75', name: '오픈워터 퀴즈 4-B', qCount: 10, optCount: 4, labelStyle: 'alpha', passPercent: 75, manualItems: OW_QUIZ4_MANUAL },
+    { key: 'ow-rdp-quiz-b-75', name: '오픈워터 RDP 퀴즈 B', qCount: 5, optCount: 4, labelStyle: 'alpha', passPercent: 75, manualItems: [] }
+  ];
+  var OW_PRESET = OW_PRESETS[0];   /* v1.4까지의 단일 프리셋(최종시험 A형) — 기존 저장 데이터 호환용 */
+  function presetByKey(key) {
+    for (var i = 0; i < OW_PRESETS.length; i++) if (OW_PRESETS[i].key === key) return OW_PRESETS[i];
+    return null;
+  }
+  function presetManualSig(m) {
+    return (m || []).map(function (x) { return x.q + ':' + (x.slots || []).join(''); }).join('|');
+  }
+  function setMatchesPreset(set, P) {
+    if (!set || !P) return false;
+    return set.presetKey === P.key && set.qCount === P.qCount && set.optCount === P.optCount &&
+      normLabelStyle(set.labelStyle) === P.labelStyle && normPassPercent(set.passPercent) === P.passPercent &&
+      presetManualSig(manualItemsFor(set, set.qCount)) === presetManualSig(P.manualItems);
+  }
 
   /* ============================================================
      1-b. 보기 표기(①~⑤ 번호 / A~E 알파벳) · 합격 기준 %
@@ -921,9 +1000,9 @@ small{font-size:.86em;}
         passPercent: normPassPercent(s.passPercent),
         presetKey: (typeof s.presetKey === 'string') ? s.presetKey : '',
         key: key,
-        /* manualItems: 기존(필드 없음) 세트는 [] — 단, 오픈워터 최종시험 A형 프리셋은 연결형 12·35번을 자동 적용 */
+        /* manualItems: 기존(필드 없음) 세트는 [] — 단, v1.4의 오픈워터 프리셋 세트는 해당 프리셋의 수기 문항을 자동 적용 */
         manualItems: Array.isArray(s.manualItems) ? normManualItems(s.manualItems, MAX_Q)
-          : ((typeof s.presetKey === 'string' && s.presetKey === OW_PRESET.key) ? normManualItems(clone(OW_MANUAL_ITEMS), MAX_Q) : []),
+          : (function () { var pp = (typeof s.presetKey === 'string') ? presetByKey(s.presetKey) : null; return pp ? normManualItems(clone(pp.manualItems), MAX_Q) : []; })(),
         mode: (s.mode === 'hundred' || s.mode === 'custom' || s.mode === 'equal') ? s.mode : 'equal',
         scores: scores,
         createdAt: Number(s.createdAt) || Date.now(), updatedAt: Number(s.updatedAt) || Date.now()
@@ -1128,11 +1207,24 @@ small{font-size:.86em;}
       '<div class="sheet-field sig-sign"><span class="flabel">서명</span><span class="fline"></span></div>';
     sheet.appendChild(sig);
 
-    /* 연결형 수기 기재란: 3단 격자 바로 아래·서명란 위 (y 249.8~273.2mm, x 22~188mm) */
+    /* 수기 기재란: 3단 격자 바로 아래·서명란 위 (y 249.8~273.2mm, x 22~188mm) */
     if (mItems.length) {
       var mbox = document.createElement('div');
-      mbox.className = 'sheet-manual' + (mItems.length === 1 ? ' single' : '');
+      var manyManual = mItems.length >= 3;
+      mbox.className = 'sheet-manual' + (mItems.length === 1 ? ' single' : '') + (manyManual ? ' many' : '');
       mbox.id = 'sheetManual';
+      if (manyManual) {
+        /* 3개 이상: 패널 폭에 맞춰 칸 크기·간격을 줄여 한 줄에 모두 들어가게 (A4 1장 유지) */
+        var maxSlots = 1;
+        mItems.forEach(function (m) { if (m.slots.length > maxSlots) maxSlots = m.slots.length; });
+        var panelInner = 166 / mItems.length - 4.0;
+        var mgap = mItems.length >= 4 ? (maxSlots >= 5 ? 1.2 : 1.6) : (maxSlots >= 5 ? 2.0 : 2.5);
+        var mboxSz = (panelInner - mgap * (maxSlots - 1)) / maxSlots;
+        mboxSz = Math.max(4.4, Math.min(10.4, Math.floor(mboxSz * 20) / 20));
+        mbox.style.setProperty('--mhbox', mboxSz.toFixed(2) + 'mm');
+        mbox.style.setProperty('--mhgap', mgap.toFixed(2) + 'mm');
+        mbox.style.setProperty('--mhgap2', (mgap * 0.78).toFixed(2) + 'mm');
+      }
       mItems.forEach(function (m) {
         var panel = document.createElement('div'); panel.className = 'mh-panel'; panel.setAttribute('data-q', String(m.q));
         var head = document.createElement('div'); head.className = 'mh-head';
@@ -1181,7 +1273,7 @@ small{font-size:.86em;}
     var nl = byId('sheetNoteLayout');
     if (nl) {
       var mn = manualItemsFor(set, set.qCount).length;
-      nl.textContent = '총 ' + set.qCount + '문항 · ' + (normLabelStyle(set.labelStyle) === 'alpha' ? ('A~' + ALPHA_LABELS[set.optCount - 1] + ' ') : '') + set.optCount + '지선다' + (mn ? ' · 연결형 수기 ' + mn + '문항' : '');
+      nl.textContent = '총 ' + set.qCount + '문항 · ' + (normLabelStyle(set.labelStyle) === 'alpha' ? ('A~' + ALPHA_LABELS[set.optCount - 1] + ' ') : '') + set.optCount + '지선다' + (mn ? ' · 수기 기재 ' + mn + '문항' : '');
     }
   }
 
@@ -1334,8 +1426,10 @@ small{font-size:.86em;}
     if (chips) $$('.pass-chip', chips).forEach(function (b) {
       b.classList.toggle('on', Number(b.getAttribute('data-pass')) === pp);
     });
-    var pb = byId('btnPresetOw');
-    if (pb) pb.classList.toggle('on', set.presetKey === OW_PRESET.key && set.qCount === OW_PRESET.qCount && set.optCount === OW_PRESET.optCount && normLabelStyle(set.labelStyle) === OW_PRESET.labelStyle && pp === OW_PRESET.passPercent);
+    $$('.btn[data-preset]').forEach(function (btn) {
+      var pre = presetByKey(btn.getAttribute('data-preset'));
+      btn.classList.toggle('on', setMatchesPreset(set, pre));
+    });
     var note = byId('presetNote');
     if (note) note.hidden = set.key.some(function (k) { return k > 0; });
   }
@@ -1354,15 +1448,15 @@ small{font-size:.86em;}
     if (hint) {
       var mItems = manualItemsFor(set, set.qCount);
       hint.textContent = '각 문항의 정답을 ' + arr[0] + '~' + arr[set.optCount - 1] + ' 중에서 누르세요. 같은 번호를 다시 누르면 지워집니다. 입력하는 즉시 이 기기에 저장됩니다.' +
-        (mItems.length ? ' 연결형 수기 문항(' + mItems.map(function (m) { return m.q + '번'; }).join(', ') + ')은 하단 기재란에 쓰고, ③ 사진 채점에서 O/X로 확인합니다.' : '');
+        (mItems.length ? ' 수기 문항(' + mItems.map(function (m) { return m.q + '번'; }).join(', ') + ')은 하단 기재란에 쓰고, ③ 사진 채점에서 O/X로 확인합니다.' : '');
     }
     var mnEl = byId('manualNote');
     if (mnEl) {
       var mList = manualItemsFor(set, set.qCount);
       if (mList.length) {
         mnEl.hidden = false;
-        mnEl.innerHTML = '<b>연결형 수기 ' + mList.length + '문항</b> · ' + mList.map(function (m) { return m.q + '번(' + m.slots.length + '칸)'; }).join(' · ') +
-          ' — 답안지 아래 <b>연결형 수기 기재란</b>에 쓰고, ③ 사진 채점에서 O/X로 확인합니다.';
+        mnEl.innerHTML = '<b>수기 기재 ' + mList.length + '문항</b> · ' + mList.map(function (m) { return m.q + '번(' + m.slots.length + '칸)'; }).join(' · ') +
+          ' — 답안지 아래 <b>수기 기재란</b>에 쓰고, ③ 사진 채점에서 O/X로 확인합니다.';
       } else { mnEl.hidden = true; mnEl.innerHTML = ''; }
     }
     var bt = badgeTextFor(set.qCount, set.optCount, set.labelStyle, set.passPercent);
@@ -1370,7 +1464,7 @@ small{font-size:.86em;}
     var bs = byId('brandSub'); if (bs) bs.textContent = (normLabelStyle(set.labelStyle) === 'alpha' ? 'A~' + ALPHA_LABELS[set.optCount - 1] + ' · ' : '') + set.optCount + '지선다 · ' + set.qCount + '문항 · A4 답안지';
     document.title = 'OMR 채점 · ' + (normLabelStyle(set.labelStyle) === 'alpha' ? 'A~' + ALPHA_LABELS[set.optCount - 1] + ' ' : '') + set.optCount + '지선다 ' + set.qCount + '문항';
     var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute('content', '4·5지선다 10~50문항 OMR 답안지 인쇄 · 정답 설정 · 카메라/사진 자동 채점 웹앱');
+    if (md) md.setAttribute('content', '4·5지선다 5~50문항 OMR 답안지 인쇄 · 오픈워터 최종시험·퀴즈 프리셋 · 정답 설정 · 카메라/사진 자동 채점 웹앱');
   }
   var builtLayoutKey = '';
   function ensureLayoutBuilt() {
@@ -2557,29 +2651,31 @@ small{font-size:.86em;}
     if (currentResult) renderResult();
     if (!quiet) toast(pp > 0 ? ('합격 기준을 ' + pp + '%로 설정했습니다.') : '합격 기준을 사용하지 않습니다.');
   }
-  /* ‘50문항 · A~D · 75%’ 프리셋: 이미 만든 프리셋 세트가 있으면 그 세트로 전환(정답 유지),
+  /* 오픈워터 시험지 구조 프리셋(최종시험 A·B형 + 퀴즈 10종): 이미 만든 프리셋 세트가 있으면 그 세트로 전환(정답 유지),
      없으면 빈 정답 키로 새 세트를 만든다. 기존 세트는 건드리지 않는다. */
-  function applyOwPreset() {
-    var found = state.sets.filter(function (s) { return s.presetKey === OW_PRESET.key; })[0];
+  function applyOwPreset(key) {
+    var P = (typeof key === 'string' && key) ? presetByKey(key) : null;
+    if (!P) P = OW_PRESET;
+    var found = state.sets.filter(function (s) { return s.presetKey === P.key; })[0];
     if (found) {
-      if (found.qCount !== OW_PRESET.qCount || found.optCount !== OW_PRESET.optCount) {
-        if (!applySetConfig(found, OW_PRESET.qCount, OW_PRESET.optCount, true)) { syncConfigControls(); return; }
+      if (found.qCount !== P.qCount || found.optCount !== P.optCount) {
+        if (!applySetConfig(found, P.qCount, P.optCount, true)) { syncConfigControls(); return; }
       }
-      if (found.labelStyle !== OW_PRESET.labelStyle) found.labelStyle = OW_PRESET.labelStyle;
-      if (found.passPercent !== OW_PRESET.passPercent) found.passPercent = OW_PRESET.passPercent;
-      found.manualItems = normManualItems(clone(OW_MANUAL_ITEMS), MAX_Q);
+      if (normLabelStyle(found.labelStyle) !== P.labelStyle) found.labelStyle = P.labelStyle;
+      if (normPassPercent(found.passPercent) !== P.passPercent) found.passPercent = P.passPercent;
+      found.manualItems = normManualItems(clone(P.manualItems || []), MAX_Q);
       touchSet(found);
       state.activeSetId = found.id; persist(); syncAllForSet();
-      toast('50문항 · A~D · 75% 세트를 불러왔습니다.');
+      toast(P.name + ' 세트를 불러왔습니다.');
       return;
     }
-    var name = OW_PRESET.name, k = 2;
-    while (state.sets.some(function (s) { return s.name === name; })) name = OW_PRESET.name + ' ' + (k++);
-    var s = makeSet(name, OW_PRESET.qCount, OW_PRESET.optCount);
-    s.labelStyle = OW_PRESET.labelStyle; s.passPercent = OW_PRESET.passPercent; s.presetKey = OW_PRESET.key;
-    s.manualItems = normManualItems(clone(OW_MANUAL_ITEMS), MAX_Q);
+    var name = P.name, k = 2;
+    while (state.sets.some(function (s) { return s.name === name; })) name = P.name + ' ' + (k++);
+    var s = makeSet(name, P.qCount, P.optCount);
+    s.labelStyle = P.labelStyle; s.passPercent = P.passPercent; s.presetKey = P.key;
+    s.manualItems = normManualItems(clone(P.manualItems || []), MAX_Q);
     state.sets.push(s); state.activeSetId = s.id; persist(); syncAllForSet();
-    toast('50문항 · A~D · 75% 세트를 만들었습니다. 정답은 ② 정답 설정에서 입력하세요.');
+    toast(P.name + ' 세트를 만들었습니다. 정답은 ② 정답 설정에서 입력하세요.');
     try { byId('presetNote').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
   }
 
@@ -2642,7 +2738,9 @@ small{font-size:.86em;}
     }
     byId('inCount').addEventListener('change', onConfigControlChange);
     byId('inOpts').addEventListener('change', onConfigControlChange);
-    byId('btnPresetOw').addEventListener('click', applyOwPreset);
+    $$('.btn[data-preset]').forEach(function (btn) {
+      btn.addEventListener('click', function () { applyOwPreset(btn.getAttribute('data-preset')); });
+    });
     byId('inLabelStyle').addEventListener('change', function (e) { setLabelStyle(e.target.value); });
     byId('keyLabelStyle').addEventListener('change', function (e) { setLabelStyle(e.target.value); });
     byId('inPass').addEventListener('input', function (e) { setPassPercent(e.target.value, null, true); });
@@ -2821,6 +2919,7 @@ small{font-size:.86em;}
       scheduleFit();
       if (currentTab === 'scan' && scan.points && scan.source) drawAdjust();
     });
+    window.addEventListener('afterprint', function () { scheduleFit(); });
     window.addEventListener('orientationchange', function () { setTimeout(function () { scheduleFit(); if (scan.points && scan.source) drawAdjust(); }, 200); });
 
     if (typeof ResizeObserver !== 'undefined') {
@@ -2852,6 +2951,9 @@ small{font-size:.86em;}
       labels: LABELS,
       alphaLabels: ALPHA_LABELS,
       preset: OW_PRESET,
+      presets: OW_PRESETS,
+      presetByKey: presetByKey,
+      applyPreset: applyOwPreset,
       passInfo: passInfo,
       badgeTextFor: badgeTextFor,
       layoutFor: layoutFor,
